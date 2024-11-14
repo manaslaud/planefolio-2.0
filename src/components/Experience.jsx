@@ -72,7 +72,7 @@ export const Experience = () => {
           curvePoints[4].y,
           curvePoints[4].z - 12
         ),
-        title: "LaserTag 2023",
+        title: "LaserTag",
         subtitle: `Laser Tag offers you a chance to step onto the arena for a thrilling multi-player experience.`,
       },
       {
@@ -92,7 +92,7 @@ export const Experience = () => {
           curvePoints[6].y,
           curvePoints[6].z - 12
         ),
-        title: "ForkThis 2023",
+        title: "ForkThis",
         subtitle: `CSI-VIT presents ForkThis, a workshop where you learn and contribute to the world of open-source with zero prerequisites.`,
       },
       {
@@ -102,7 +102,7 @@ export const Experience = () => {
           curvePoints[7].y,
           curvePoints[7].z - 12
         ),
-        title: "ForkThis 2023",
+        title: "ForkThis",
         subtitle: ` Resolve issues, eliminate errors, and stand a chance to win exciting prizes. Collaborate with developers, learn new skills, and take Hacktoberfest by storm!`,
       },
     ];
@@ -568,8 +568,8 @@ export const Experience = () => {
         <Image imagePath="/images/expo-1.jpg" position={[curvePoints[2].x-3,curvePoints[2].y,curvePoints[2].z]}/>
         <Image imagePath="/images/expo-2.jpg" position={[curvePoints[3].x+3,curvePoints[3].y,curvePoints[3].z]}/>
         <Image imagePath="/images/lt-1.jpg" position={[curvePoints[4].x-3,curvePoints[4].y,curvePoints[4].z]}/>
-        <Image imagePath="/images/lt-2.jpg" position={[curvePoints[5].x-3,curvePoints[5].y,curvePoints[5].z]}/>
-        <Image imagePath="/images/ft-1.jpg" position={[curvePoints[6].x-3,curvePoints[6].y,curvePoints[6].z]}/>
+        <Image imagePath="/images/2024/jrgirls.JPG" position={[curvePoints[5].x-3,curvePoints[5].y,curvePoints[5].z]}/>
+        <Image imagePath="/images/2024/ft-2.jpg" position={[curvePoints[6].x-3,curvePoints[6].y,curvePoints[6].z]}/>
         <Image imagePath="/images/ft-2.jpg" position={[curvePoints[7].x-3,curvePoints[7].y,curvePoints[7].z]}/>
         {/* LINE */}
         <group position-y={-2}>
