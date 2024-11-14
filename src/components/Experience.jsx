@@ -17,7 +17,7 @@ const CURVE_DISTANCE = 250;
 const CURVE_AHEAD_CAMERA = 0.008;
 const CURVE_AHEAD_AIRPLANE = 0.02;
 const AIRPLANE_MAX_ANGLE = 35;
-const FRICTION_DISTANCE = 42;
+const FRICTION_DISTANCE = 15;
 
 export const Experience = () => {
   const curvePoints = useMemo(
@@ -353,7 +353,7 @@ export const Experience = () => {
 
     const scrollOffset = Math.max(0, scroll.offset);
 
-    let friction = 1;
+    let friction = 3;
     let resetCameraRail = true;
     // LOOK TO CLOSE TEXT SECTIONS
     textSections.forEach((textSection) => {
@@ -380,8 +380,8 @@ export const Experience = () => {
     // CALCULATE LERPED SCROLL OFFSET
     let lerpedScrollOffset = THREE.MathUtils.lerp(
       lastScroll.current,
-      scrollOffset,
-      delta * friction
+      scrollOffset/1.1,
+      delta * friction * 0.75
     );
     // PROTECT BELOW 0 AND ABOVE 1
     lerpedScrollOffset = Math.min(lerpedScrollOffset, 1);
@@ -393,7 +393,7 @@ export const Experience = () => {
     const curPoint = curve.getPoint(lerpedScrollOffset);
 
     // Follow the curve points
-    cameraGroup.current.position.lerp(curPoint, delta * 24);
+    cameraGroup.current.position.lerp(curPoint, delta * 10);
 
     // Make the group look ahead on the curve
 
@@ -551,7 +551,7 @@ export const Experience = () => {
             />
           </group>
           <group ref={airplane}>
-            <Float floatIntensity={1} speed={1.5} rotationIntensity={0.5}>
+            <Float floatIntensity={1} speed={0.5} rotationIntensity={0.5}>
               <Airplane
                 rotation-y={Math.PI / 2}
                 scale={[0.2, 0.2, 0.2]}
