@@ -300,10 +300,10 @@
 }
 
 .explore:hover {
-  background: #610bb2;
+  background: #0d75f8;
   color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 16px 32px rgba(97, 11, 178, 0.35);
+  box-shadow: 0 16px 32px rgba(13, 117, 248, 0.4);
 }
 
 .explore:hover svg {
@@ -365,7 +365,7 @@
 
 .flight-skip:hover {
   background: #fff;
-  color: #610bb2;
+  color: #0d75f8;
 }
 
 /* Scroll hint shown after take-off, until the first scroll */
@@ -495,10 +495,10 @@
 }
 
 .outro__cta:hover {
-  background: #610bb2;
+  background: #0d75f8;
   color: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px rgba(97, 11, 178, 0.35);
+  box-shadow: 0 14px 30px rgba(13, 117, 248, 0.4);
 }
 
 .outro__links {

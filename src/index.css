@@ -363,7 +363,7 @@ body {
 }
 
 .timeline__link:hover {
-  background: #610bb2;
+  background: #0d75f8;
   color: #fff;
 }
 
@@ -776,7 +776,7 @@ body {
 }
 
 .project-card__cta:hover {
-  background: #610bb2;
+  background: #0d75f8;
 }
 
 .project-card__cta-main {
