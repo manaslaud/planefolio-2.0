@@ -22,13 +22,22 @@ No `.env` files. No `VITE_` usage. No `engines` field in `package.json`.
 
 From [`package.json`](../package.json):
 
-| Script | Command |
-| --- | --- |
-| `dev` | `vite` |
-| `build` | `vite build` |
-| `preview` | `vite preview` |
+| Script         | Command                                          |
+| -------------- | ------------------------------------------------ |
+| `dev`          | `vite`                                           |
+| `build`        | `vite build`                                     |
+| `preview`      | `vite preview`                                   |
+| `format`       | `prettier --write .`                             |
+| `format:check` | `prettier --check .`                             |
+| `prepare`      | `husky` (installs Git hooks after `npm install`) |
 
 [`vite.config.js`](../vite.config.js) is the default React plugin only.
+
+## Formatting
+
+[`.prettierrc`](../.prettierrc) is the source of truth (semicolons, double quotes, 80-column wrap, 2-space indent, LF). [`.prettierignore`](../.prettierignore) skips `node_modules`, `dist`, `public`, lockfiles, and `.husky`.
+
+Husky lives in [`.husky/pre-commit`](../.husky/pre-commit) and runs `npx lint-staged`. lint-staged is configured in [`package.json`](../package.json) and formats staged `*.{js,jsx,json,css,md,html,yml,yaml}` with Prettier. Clone + `npm install` is enough to enable the hook (`prepare` sets `core.hooksPath` to `.husky`).
 
 ## Dual lockfiles
 

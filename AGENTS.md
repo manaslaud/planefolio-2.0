@@ -6,7 +6,7 @@ Read [`docs/architecture.md`](docs/architecture.md) and [`docs/customization.md`
 
 ## Commands
 
-Prefer **npm** (`npm run dev` / `build` / `preview`). Node 18+. No env vars.
+Prefer **npm** (`npm run dev` / `build` / `preview` / `format` / `format:check`). Node 18+. No env vars. Prettier is in `.prettierrc`; Husky + lint-staged format staged files on commit.
 
 Both `package-lock.json` and `yarn.lock` exist — do not mix managers in one session, and do not “fix” lockfiles unless the user asked.
 

@@ -29,11 +29,15 @@ npm run dev
 Then open the URL Vite prints (usually `http://localhost:5173`).
 
 ```bash
-npm run build     # production build to dist/
-npm run preview   # serve the production build
+npm run build          # production build to dist/
+npm run preview        # serve the production build
+npm run format         # write Prettier across the repo
+npm run format:check   # check formatting without writing
 ```
 
 Yarn equivalent: `yarn` then `yarn dev` / `yarn build` / `yarn preview`.
+
+Prettier is the formatter (`.prettierrc`). After `npm install`, Husky installs a Git pre-commit hook that runs lint-staged and formats staged `js` / `jsx` / `json` / `css` / `md` / `html` / `yml` files. Use `npm run format` once if you want to normalize the whole tree.
 
 There are **no env vars**. Configuration is code and files under `public/`.
 
@@ -41,13 +45,13 @@ There are **no env vars**. Configuration is code and files under `public/`.
 
 Vite serves everything in `public/` at the site root. The scene expects:
 
-| Path | Used by |
-| --- | --- |
-| `public/models/airplane/model.glb` | Airplane |
-| `public/models/cloud/model.gltf` | Clouds |
-| `public/fonts/Pacifico-Regular.ttf` | In-world titles |
-| `public/fonts/Helvetica.ttf` | CSS `fontOne` |
-| `public/github.ico` | Favicon |
+| Path                                | Used by                       |
+| ----------------------------------- | ----------------------------- |
+| `public/models/airplane/model.glb`  | Airplane                      |
+| `public/models/cloud/model.gltf`    | Clouds                        |
+| `public/fonts/Pacifico-Regular.ttf` | In-world titles               |
+| `public/fonts/Helvetica.ttf`        | CSS `fontOne`                 |
+| `public/github.ico`                 | Favicon                       |
 | `public/images/*.jpg` (and related) | Pages and in-scene billboards |
 
 Some images referenced in the 3D scene (for example `gravitas.jpg`, `lasertag.jpg`) may not all be present in `public/images/` yet. Missing files show as broken textures or 404s, not a failed build.
