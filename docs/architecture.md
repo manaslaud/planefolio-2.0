@@ -25,12 +25,12 @@ flowchart TD
 
 [`src/contexts/Play.jsx`](../src/contexts/Play.jsx) holds:
 
-| State | Role |
-| --- | --- |
-| `play` | Takeoff. Enables scroll pages and the plane-in animation. |
-| `end` | Journey over. Fades the scene, flies the plane out, shows the outro. |
-| `hasScroll` | First scroll; hides “Scroll to fly”. |
-| `activePage` | `"work"` \| `"about"` \| `"projects"` \| `"docs"` \| `null` |
+| State        | Role                                                                 |
+| ------------ | -------------------------------------------------------------------- |
+| `play`       | Takeoff. Enables scroll pages and the plane-in animation.            |
+| `end`        | Journey over. Fades the scene, flies the plane out, shows the outro. |
+| `hasScroll`  | First scroll; hides “Scroll to fly”.                                 |
+| `activePage` | `"work"` \| `"about"` \| `"projects"` \| `"docs"` \| `null`          |
 
 `PAGES` is the allow-list for hash routes. `setActivePage` writes `#work` (etc.) or clears the hash. `popstate` / `hashchange` stay in sync. Escape closes the open page.
 
@@ -58,14 +58,14 @@ Supporting pieces: [`Airplane.jsx`](../src/components/Airplane.jsx), [`Cloud.jsx
 
 Content is **not** centralized. These can drift:
 
-| Source | What it holds |
-| --- | --- |
-| [`src/constants.js`](../src/constants.js) | GitHub and LinkedIn URLs |
-| Overlay | Intro copy, stack chips, skip / outro CTAs |
-| Experience `textSections` + `<Image>` | In-flight titles, subtitles, billboards, outbound links |
-| [`Projects.jsx`](../src/components/Projects.jsx) | Project cards (more items than the 3D scene) |
-| [`Work.jsx`](../src/components/Work.jsx) | Resume timeline |
-| [`About.jsx`](../src/components/About.jsx) | Bio and skills |
-| [`Docs.jsx`](../src/components/Docs.jsx) | In-app how-it-works page |
+| Source                                           | What it holds                                           |
+| ------------------------------------------------ | ------------------------------------------------------- |
+| [`src/constants.js`](../src/constants.js)        | GitHub and LinkedIn URLs                                |
+| Overlay                                          | Intro copy, stack chips, skip / outro CTAs              |
+| Experience `textSections` + `<Image>`            | In-flight titles, subtitles, billboards, outbound links |
+| [`Projects.jsx`](../src/components/Projects.jsx) | Project cards (more items than the 3D scene)            |
+| [`Work.jsx`](../src/components/Work.jsx)         | Resume timeline                                         |
+| [`About.jsx`](../src/components/About.jsx)       | Bio and skills                                          |
+| [`Docs.jsx`](../src/components/Docs.jsx)         | In-app how-it-works page                                |
 
 The 3D scene currently has five billboard stops; the Projects page lists more cards. Treat Experience as the flight narrative and Projects as the full list.
