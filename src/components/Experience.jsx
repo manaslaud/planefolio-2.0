@@ -9,7 +9,7 @@ import { fadeOnBeforeCompile } from "../utils/fadeMaterial";
 import { Airplane } from "./Airplane";
 import { Background } from "./Background";
 import { Cloud } from "./Cloud";
-import Image from "./Image"
+import Image from "./Image";
 import { TextSection } from "./TextSection";
 
 const LINE_NB_POINTS = 1000;
@@ -114,8 +114,7 @@ export const Experience = () => {
           curvePoints[2].z
         ),
         title: "About me",
-        subtitle: `Hello there! I'm Manas, a Creative Web developer interested in technologies like Three.js and WebGL to create immersive web experiences. I also take interest in data analysis and web3 technologies.
-        `,
+        subtitle: `Hello there! I'm Manas, a software engineer building reliable, scalable systems across blockchain infrastructure, backend engineering, and full-stack — from staking pipelines at Luganodes to production Web3 apps.`,
       },
       {
         cameraRailDist: -1,
@@ -174,17 +173,15 @@ export const Experience = () => {
   //   return [
   //     {
   //       imagePath:'/images/wawa.svg',
-  //       position: 
+  //       position:
   //        [ curvePoints[1].x ,
   //         curvePoints[1].y,
   //         curvePoints[1].z
   //        ]
   //     }
-     
+
   //   ]
   // })
-
-
 
   const clouds = useMemo(
     () => [
@@ -460,7 +457,10 @@ export const Experience = () => {
     // Higher gain = the plane closes the gap to the scroll target faster
     // (less of a long, floaty tail at the end of each scroll).
     const proportionalSpeed =
-      Math.abs(offsetError) * AIRPLANE_CATCHUP_GAIN * frictionScale * curveLength;
+      Math.abs(offsetError) *
+      AIRPLANE_CATCHUP_GAIN *
+      frictionScale *
+      curveLength;
     let targetSpeed =
       direction *
       Math.min(proportionalSpeed, AIRPLANE_MAX_SPEED * frictionScale);
@@ -682,10 +682,8 @@ export const Experience = () => {
         <directionalLight position={[0, 3, 1]} intensity={0.1} />
         {/* <OrbitControls /> */}
         <group ref={cameraGroup}>
-        
           <Background backgroundColors={backgroundColors} />
           <group ref={cameraRail}>
-        
             <PerspectiveCamera
               ref={camera}
               position={[0, 0, 5]}
@@ -707,13 +705,33 @@ export const Experience = () => {
         {textSections.map((textSection, index) => (
           <TextSection {...textSection} key={index} />
         ))}
-          {/*only change x here for images*/}
-        <Image imagePath="/images/about.jpg" position={[curvePoints[2].x-3,curvePoints[2].y,curvePoints[2].z]} link="https://www.linkedin.com/in/manas-laud-5183a5254/"/>
+        {/*only change x here for images*/}
+        <Image
+          imagePath="/images/about.jpg"
+          position={[curvePoints[2].x - 3, curvePoints[2].y, curvePoints[2].z]}
+          link="https://www.linkedin.com/in/manas-laud-5183a5254/"
+        />
 
-        <Image imagePath="/images/gravitas.jpg" position={[curvePoints[4].x-3,curvePoints[4].y,curvePoints[4].z]} link="https://gravitas.vit.ac.in/"/>
-        <Image imagePath="/images/messit.jpg" position={[curvePoints[5].x-3,curvePoints[5].y,curvePoints[5].z]} link="https://messit.vinnovateit.com/"/>
-        <Image imagePath="/images/sharedspace.jpg" position={[curvePoints[6].x-3,curvePoints[6].y,curvePoints[6].z]} link="https://sharing-ashy.vercel.app/"/>
-        <Image imagePath="/images/ts-blockchain.jpg" position={[curvePoints[7].x-3,curvePoints[7].y,curvePoints[7].z]} link="https://github.com/manaslaud/typescript-blockchain"/>
+        <Image
+          imagePath="/images/gravitas.jpg"
+          position={[curvePoints[4].x - 3, curvePoints[4].y, curvePoints[4].z]}
+          link="https://gravitas.vit.ac.in/"
+        />
+        <Image
+          imagePath="/images/messit.jpg"
+          position={[curvePoints[5].x - 3, curvePoints[5].y, curvePoints[5].z]}
+          link="https://messit.vinnovateit.com/"
+        />
+        <Image
+          imagePath="/images/sharedspace.jpg"
+          position={[curvePoints[6].x - 3, curvePoints[6].y, curvePoints[6].z]}
+          link="https://sharing-ashy.vercel.app/"
+        />
+        <Image
+          imagePath="/images/ts-blockchain.jpg"
+          position={[curvePoints[7].x - 3, curvePoints[7].y, curvePoints[7].z]}
+          link="https://github.com/manaslaud/typescript-blockchain"
+        />
         <group position-y={-2}>
           <mesh>
             <extrudeGeometry

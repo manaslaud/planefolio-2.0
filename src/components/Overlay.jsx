@@ -6,7 +6,13 @@ import { usePlay } from "../contexts/Play";
 const STACK = ["Next.js", "Typescript", "K8S", "Docker", "Web3"];
 
 const ArrowUpRight = () => (
-  <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+  <svg
+    width="12"
+    height="12"
+    viewBox="0 0 14 14"
+    fill="none"
+    aria-hidden="true"
+  >
     <path
       d="M3 11L11 3M11 3H4.5M11 3V9.5"
       stroke="currentColor"
@@ -117,12 +123,20 @@ export const Overlay = () => {
             </h1>
 
             <p className="intro__subtitle">
-            Software Engineer passionate about building scalable applications, optimizing performance, and developing reliable software systems.
+              Software engineer passionate about building reliable, scalable
+              systems at the intersection of blockchain infrastructure, backend
+              engineering, and full-stack development.
             </p>
 
             <button className="explore" onClick={() => setPlay(true)}>
               Start the journey
-              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 16 16"
+                fill="none"
+                aria-hidden="true"
+              >
                 <path
                   d="M8 3V13M8 13L4 9M8 13L12 9"
                   stroke="currentColor"

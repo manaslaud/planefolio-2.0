@@ -4,15 +4,36 @@ import { usePlay } from "../contexts/Play";
 const skills = [
   {
     group: "Blockchain & Web3",
-    items: ["Ethereum", "EVM", "Solidity", "Hardhat", "IPFS", "Blockchain Indexing"],
+    items: [
+      "Ethereum",
+      "EVM",
+      "Solidity",
+      "Hardhat",
+      "IPFS",
+      "Blockchain Indexing",
+    ],
   },
   {
     group: "Backend & Data Engineering",
-    items: ["TypeScript", "Node.js", "PostgreSQL", "ClickHouse", "Redis", "Python"],
+    items: [
+      "TypeScript",
+      "Node.js",
+      "PostgreSQL",
+      "ClickHouse",
+      "Redis",
+      "Python",
+    ],
   },
   {
     group: "Frontend & Full-Stack",
-    items: ["React", "Next.js", "Strapi", "JavaScript", "Tailwind CSS", "Firebase"],
+    items: [
+      "React",
+      "Next.js",
+      "Strapi",
+      "JavaScript",
+      "Tailwind CSS",
+      "Firebase",
+    ],
   },
   {
     group: "Infrastructure & DevOps",
@@ -36,7 +57,7 @@ export const About = () => {
           Hello there, I'm <em>Manas</em>.
         </h2>
         <p className="page__tagline">
-          Creative web developer crafting immersive experiences.
+          Software engineer building reliable, scalable systems.
         </p>
       </div>
 
@@ -55,13 +76,28 @@ export const About = () => {
 
         <div className="about__body">
           <p className="about__lead">
-            I'm a creative web developer interested in technologies like
-            Three.js and WebGL to create immersive web experiences.
+            I'm a software engineer passionate about building reliable, scalable
+            systems at the intersection of blockchain infrastructure, backend
+            engineering, and full-stack development.
           </p>
           <p className="project-card__description">
-            I also take interest in data analysis and web3 technologies — from
-            Solidity smart contracts to IPFS-backed storage. This very site is
-            a scroll-driven flight built with React Three Fiber.
+            At Luganodes, I work on production staking systems, large-scale data
+            pipelines, and Web3 applications — optimizing RPC usage, migrating
+            billions of records to ClickHouse, and solving complex reliability
+            challenges across blockchain ecosystems.
+          </p>
+          <p className="project-card__description">
+            I enjoy digging into problems that span the entire stack, from
+            low-level data processing and distributed systems to user-facing
+            applications and cloud infrastructure. Whether it's recovering a
+            broken indexer, engineering secure enterprise integrations, or
+            taking a platform from development to production, I focus on
+            building systems that are efficient, resilient, and built to scale.
+          </p>
+          <p className="project-card__description">
+            Outside of work, I enjoy exploring new technologies, building
+            independent projects, and understanding how systems work under the
+            hood.
           </p>
 
           <div className="about__actions">
