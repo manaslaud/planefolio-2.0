@@ -10,7 +10,7 @@ const HELIX_SPEED = 12;
 
 export function Airplane(props) {
   const { nodes, materials } = useGLTF("./models/airplane/model.glb");
-console.log(materials)
+  console.log(materials);
   const helix = useRef();
 
   useFrame((_state, delta) => {
@@ -28,7 +28,7 @@ console.log(materials)
         material={materials.plane}
         position={[1.09, 0.23, 0]}
       >
-        <meshStandardMaterial  map={materials.plane.map}/>
+        <meshStandardMaterial map={materials.plane.map} />
       </mesh>
     </group>
   );

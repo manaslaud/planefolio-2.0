@@ -74,7 +74,11 @@ export const Docs = () => {
 
       <nav className="docs__toc" aria-label="On this page">
         {TOC.map((item) => (
-          <button key={item.id} type="button" onClick={() => scrollToSection(item.id)}>
+          <button
+            key={item.id}
+            type="button"
+            onClick={() => scrollToSection(item.id)}
+          >
             {item.label}
           </button>
         ))}
@@ -170,8 +174,8 @@ export const Docs = () => {
         <span className="project-card__meta-label">For developers</span>
         <h3 className="docs__title">Setup lives in the repo.</h3>
         <p className="docs__lead">
-          Local install, architecture, and how to change copy or the flight
-          path are in the README and the <code>docs/</code> folder on GitHub.
+          Local install, architecture, and how to change copy or the flight path
+          are in the README and the <code>docs/</code> folder on GitHub.
         </p>
         <a
           className="project-card__cta about__cta"

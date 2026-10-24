@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap");
 @font-face {
   font-family: fontOne;
-  src: url("/fonts/Helvetica.ttf") format('truetype');
+  src: url("/fonts/Helvetica.ttf") format("truetype");
 }
 
 #root {
@@ -86,7 +86,9 @@ body {
   opacity: 0;
   visibility: hidden;
   transform: translateY(24px);
-  transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out,
+  transition:
+    opacity 0.5s ease-in-out,
+    transform 0.5s ease-in-out,
     visibility 0.5s;
   overflow: hidden;
   font-family: "Inter", sans-serif;
@@ -177,7 +179,9 @@ body {
   font-family: "Inter", sans-serif;
   font-size: 0.82rem;
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
 .page__tab:hover {
@@ -266,7 +270,9 @@ body {
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
 .page__ghost-btn:hover {
@@ -281,7 +287,8 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.35);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: 0 24px 48px rgba(13, 50, 140, 0.25),
+  box-shadow:
+    0 24px 48px rgba(13, 50, 140, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
@@ -359,7 +366,9 @@ body {
   color: #0d75f8;
   text-decoration: none;
   font-weight: 600;
-  transition: background 0.25s ease, color 0.25s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
 .timeline__link:hover {
@@ -646,16 +655,20 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.35);
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
-  box-shadow: 0 24px 48px rgba(13, 50, 140, 0.25),
+  box-shadow:
+    0 24px 48px rgba(13, 50, 140, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
   display: flex;
   flex-direction: column;
-  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+  transition:
+    transform 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
 }
 
 .project-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 32px 64px rgba(13, 50, 140, 0.35),
+  box-shadow:
+    0 32px 64px rgba(13, 50, 140, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
@@ -830,7 +843,9 @@ body {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
 .docs__toc button:hover {
@@ -888,7 +903,9 @@ body {
   font-family: "Inter", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.82rem;
   cursor: pointer;
-  transition: background 0.25s ease, color 0.25s ease;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
 }
 
 .docs__chip:hover,
@@ -940,18 +957,6 @@ body {
 /* RESPONSIVE */
 
 @media screen and (max-width: 768px) {
-
-
-
-
-
-
-
-
-
-
-
-
   .page__header {
     padding: 0 20px;
     height: 56px;

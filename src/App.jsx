@@ -28,7 +28,6 @@ function App() {
         >
           <Experience />
         </ScrollControls>
-       
       </Canvas>
       <Overlay />
       <Page />

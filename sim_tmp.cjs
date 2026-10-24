@@ -1,18 +1,18 @@
-const THREE = require('three');
+const THREE = require("three");
 const CURVE_DISTANCE = 250;
 const pts = [
-  new THREE.Vector3(0,0,0),
-  new THREE.Vector3(0,0,-CURVE_DISTANCE),
-  new THREE.Vector3(100,0,-2*CURVE_DISTANCE),
-  new THREE.Vector3(-100,0,-3*CURVE_DISTANCE),
-  new THREE.Vector3(100,0,-4*CURVE_DISTANCE),
-  new THREE.Vector3(0,0,-5*CURVE_DISTANCE),
-  new THREE.Vector3(0,0,-6*CURVE_DISTANCE),
-  new THREE.Vector3(0,0,-7*CURVE_DISTANCE),
-  new THREE.Vector3(0,0,-8*CURVE_DISTANCE),
-  new THREE.Vector3(0,0,-9*CURVE_DISTANCE),
+  new THREE.Vector3(0, 0, 0),
+  new THREE.Vector3(0, 0, -CURVE_DISTANCE),
+  new THREE.Vector3(100, 0, -2 * CURVE_DISTANCE),
+  new THREE.Vector3(-100, 0, -3 * CURVE_DISTANCE),
+  new THREE.Vector3(100, 0, -4 * CURVE_DISTANCE),
+  new THREE.Vector3(0, 0, -5 * CURVE_DISTANCE),
+  new THREE.Vector3(0, 0, -6 * CURVE_DISTANCE),
+  new THREE.Vector3(0, 0, -7 * CURVE_DISTANCE),
+  new THREE.Vector3(0, 0, -8 * CURVE_DISTANCE),
+  new THREE.Vector3(0, 0, -9 * CURVE_DISTANCE),
 ];
-const curve = new THREE.CatmullRomCurve3(pts, false, 'catmullrom', 0.5);
+const curve = new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.5);
 curve.arcLengthDivisions = 2000;
 curve.getLengths(2000);
 const curveLength = curve.getLength();
@@ -65,7 +65,7 @@ function upcomingCurvature(curve, curveLength, u, direction) {
 function simulate(scrollOffsetFinal, friction) {
   let lastScroll = 0;
   let flightSpeed = 0;
-  const dt = 1/60;
+  const dt = 1 / 60;
   let t = 0;
   const maxT = 120; // seconds cap
   const last = pts[pts.length - 1];
@@ -76,10 +76,17 @@ function simulate(scrollOffsetFinal, friction) {
     const direction = Math.sign(offsetError);
     const frictionScale = friction / OPEN_AIR_FRICTION;
     const proportionalSpeed = Math.abs(offsetError) * friction * curveLength;
-    let targetSpeed = direction * Math.min(proportionalSpeed, AIRPLANE_MAX_SPEED * frictionScale);
+    let targetSpeed =
+      direction *
+      Math.min(proportionalSpeed, AIRPLANE_MAX_SPEED * frictionScale);
 
     if (direction !== 0) {
-      const curvature = upcomingCurvature(curve, curveLength, lastScroll, direction);
+      const curvature = upcomingCurvature(
+        curve,
+        curveLength,
+        lastScroll,
+        direction
+      );
       if (curvature > 1e-4) {
         const yawLimited = AIRPLANE_MAX_YAW_RATE / curvature;
         targetSpeed = direction * Math.min(Math.abs(targetSpeed), yawLimited);
@@ -97,7 +104,11 @@ function simulate(scrollOffsetFinal, friction) {
       flightSpeed = 0;
     }
 
-    lastScroll = THREE.MathUtils.clamp(lastScroll + stepWorld / curveLength, 0, 1);
+    lastScroll = THREE.MathUtils.clamp(
+      lastScroll + stepWorld / curveLength,
+      0,
+      1
+    );
     t += dt;
 
     const curPoint = curve.getPointAt(lastScroll);
@@ -111,6 +122,6 @@ function simulate(scrollOffsetFinal, friction) {
   return { t, lastScroll, timedOut: true };
 }
 
-console.log('curveLength', curveLength);
-console.log('Instant full scroll (friction=3, open air):', simulate(1, 3));
-console.log('Instant full scroll near text (friction=0.1):', simulate(1, 0.1));
+console.log("curveLength", curveLength);
+console.log("Instant full scroll (friction=3, open air):", simulate(1, 3));
+console.log("Instant full scroll near text (friction=0.1):", simulate(1, 0.1));
