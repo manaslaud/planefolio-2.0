@@ -1,0 +1,48 @@
+# Agent notes — Planefolio
+
+Scroll-driven 3D portfolio (Vite + React + React Three Fiber). Plane follows a Catmull–Rom path; Work / About / Projects / Docs are hash-routed HTML pages on top of the canvas.
+
+Read [`docs/architecture.md`](docs/architecture.md) and [`docs/customization.md`](docs/customization.md) before changing flight, pages, or copy. [`CLAUDE.md`](CLAUDE.md) just points here.
+
+## Commands
+
+Prefer **npm** (`npm run dev` / `build` / `preview`). Node 18+. No env vars.
+
+Both `package-lock.json` and `yarn.lock` exist — do not mix managers in one session, and do not “fix” lockfiles unless the user asked.
+
+## Layout
+
+```
+src/main.jsx                 PlayProvider, CSS
+src/App.jsx                  Canvas + Overlay + Page
+src/constants.js             GitHub / LinkedIn only
+src/contexts/Play.jsx        play / end / hasScroll / activePage + hash
+src/components/Experience.jsx  path, camera, plane, text, billboards
+src/components/Overlay.jsx   intro, HUD, outro
+src/components/Page.jsx      full-screen shell
+src/index.css                page chrome
+src/screens.css              intro / outro / flight HUD
+public/                      models, fonts, images
+docs/                        human-facing architecture / setup / customization
+```
+
+`ScrollControls` length is `pages={play ? 38 : 0}`. Until takeoff there is nothing to scroll.
+
+## Conventions
+
+- JSX + CSS. Functional components, named exports for scene pieces, default export for `App`.
+- Content is **not** centralized. Overlay, Experience `textSections`/`<Image>`, `Projects.jsx`, `Work.jsx`, and `About.jsx` can drift — update every source that should stay in sync.
+- Experience is the short in-flight narrative (few stops). Projects is the full list.
+- New hash page: add slug to `PAGES` in `Play.jsx`, map `LABELS`/`CONTENT` in `Page.jsx`, add Overlay buttons. Escape and `#slug` then work.
+- New in-flight stop: `textSections` + matching `<Image>` + file in `public/images/`. Optionally add a Projects card.
+- After moving `curvePoints`, retie text/images/clouds. If path length changes a lot, retune `ScrollControls` `pages` in `App.jsx`. Feel knobs live in Experience (`AIRPLANE_MAX_SPEED`, catch-up, friction, yaw, lookahead, `END_PROGRESS`).
+- Keep intro/page gradients in `screens.css` / `index.css` aligned with Experience sky start colors (`#0d75f8` → `#abaadd`).
+- Native scrollbar is hidden on purpose; `.flight-progress` tracks smoothed plane progress (`--flight-progress`), not raw scroll.
+
+## Do not
+
+- Do not treat `sim_tmp.cjs` as app code (offline curve/speed experiment).
+- Do not add `@react-three/postprocessing` usage without intent — it is already an unused dependency.
+- Do not re-enable `OrbitControls` in Experience unless debugging.
+- Do not introduce a CMS, router library, or env-based config unless asked.
+- Do not dump unrelated edits into one commit; use conventional messages (`feat`, `fix`, `chore`, `docs`, `refactor`).
