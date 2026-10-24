@@ -1,0 +1,84 @@
+# Planefolio
+
+Manas Laud’s personal portfolio as a scroll-driven 3D flight. Start on the runway, scroll to fly a plane along a Catmull–Rom path, and land on an end card. Work, About, Projects, and Docs live in full-screen HTML pages on top of the canvas (`#work`, `#about`, `#projects`, `#docs`).
+
+The npm package name is still `r3f-loading-animations` from the original React Three Fiber starting point. The site title is **Manas' Planefolio**.
+
+## Features
+
+- Scroll-to-fly camera and airplane along a spline in [`src/components/Experience.jsx`](src/components/Experience.jsx)
+- In-world titles, billboard images, clouds, and a GSAP sky color timeline
+- Intro, in-flight HUD, and outro overlay in [`src/components/Overlay.jsx`](src/components/Overlay.jsx)
+- Hash-routed pages for Work, About, Projects, and Docs
+- No environment variables
+
+## Prerequisites
+
+- **Node.js 18+** recommended (Vite 4; there is no `engines` field)
+- **npm** (preferred — `npm run dev` is the local workflow) or Yarn
+
+Both `package-lock.json` and `yarn.lock` are in the repo. Pick one package manager and stick to it.
+
+## Setup
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the URL Vite prints (usually `http://localhost:5173`).
+
+```bash
+npm run build     # production build to dist/
+npm run preview   # serve the production build
+```
+
+Yarn equivalent: `yarn` then `yarn dev` / `yarn build` / `yarn preview`.
+
+There are **no env vars**. Configuration is code and files under `public/`.
+
+## Static assets
+
+Vite serves everything in `public/` at the site root. The scene expects:
+
+| Path | Used by |
+| --- | --- |
+| `public/models/airplane/model.glb` | Airplane |
+| `public/models/cloud/model.gltf` | Clouds |
+| `public/fonts/Pacifico-Regular.ttf` | In-world titles |
+| `public/fonts/Helvetica.ttf` | CSS `fontOne` |
+| `public/github.ico` | Favicon |
+| `public/images/*.jpg` (and related) | Pages and in-scene billboards |
+
+Some images referenced in the 3D scene (for example `gravitas.jpg`, `lasertag.jpg`) may not all be present in `public/images/` yet. Missing files show as broken textures or 404s, not a failed build.
+
+## Project map
+
+```
+src/
+  main.jsx              # PlayProvider + CSS
+  App.jsx               # Canvas + Overlay + Page
+  constants.js          # GitHub / LinkedIn URLs
+  contexts/Play.jsx     # play / end / hash pages
+  components/
+    Experience.jsx      # path, camera, plane, text, images
+    Overlay.jsx         # intro, HUD, outro
+    Page.jsx            # full-screen shell
+    Work.jsx / About.jsx / Projects.jsx / Docs.jsx
+  index.css             # page chrome
+  screens.css           # intro / outro / flight HUD
+public/                 # models, fonts, images
+docs/                   # developer notes
+```
+
+## Docs
+
+- [Architecture](docs/architecture.md) — boot flow, Play state, flight loop, content sources
+- [Setup](docs/setup.md) — scripts, assets, lockfiles, known leftovers
+- [Customization](docs/customization.md) — copy, hash pages, in-flight stops, curve points
+
+In the running site, open **Docs** or go to `#docs`.
+
+## License
+
+No license file is included. All rights reserved unless you add one.
