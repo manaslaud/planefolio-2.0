@@ -2,18 +2,19 @@ import { ScrollControls } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
 import { Experience } from "./components/Experience";
 import { Overlay } from "./components/Overlay";
+import { Page } from "./components/Page";
 import { usePlay } from "./contexts/Play";
 
 function App() {
-  const { play, end } = usePlay();
+  const { play } = usePlay();
 
   return (
     <>
       <Canvas>
         <color attach="background" args={["#ececec"]} />
         <ScrollControls
-          pages={play && !end ? 20 : 0}
-          damping={0.5}
+          pages={play ? 38 : 0}
+          damping={0.1}
           style={{
             top: "10px",
             left: "0px",
@@ -30,6 +31,7 @@ function App() {
        
       </Canvas>
       <Overlay />
+      <Page />
     </>
   );
 }
