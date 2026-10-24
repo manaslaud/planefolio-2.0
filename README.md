@@ -45,14 +45,15 @@ There are **no env vars**. Configuration is code and files under `public/`.
 
 Vite serves everything in `public/` at the site root. The scene expects:
 
-| Path                                | Used by                       |
-| ----------------------------------- | ----------------------------- |
-| `public/models/airplane/model.glb`  | Airplane                      |
-| `public/models/cloud/model.gltf`    | Clouds                        |
-| `public/fonts/Pacifico-Regular.ttf` | In-world titles               |
-| `public/fonts/Helvetica.ttf`        | CSS `fontOne`                 |
-| `public/github.ico`                 | Favicon                       |
-| `public/images/*.jpg` (and related) | Pages and in-scene billboards |
+| Path                                      | Used by                       |
+| ----------------------------------------- | ----------------------------- |
+| `public/models/airplane/model.glb`        | Airplane                      |
+| `public/models/cloud/model.gltf`          | Clouds                        |
+| `public/fonts/DMSerifDisplay-Regular.ttf` | In-world titles               |
+| `public/fonts/Inter-Regular.ttf`          | In-world subtitles            |
+| `public/fonts/Helvetica.ttf`              | CSS `fontOne`                 |
+| `public/github.ico`                       | Favicon                       |
+| `public/images/*.jpg` (and related)       | Pages and in-scene billboards |
 
 Some images referenced in the 3D scene (for example `gravitas.jpg`, `lasertag.jpg`) may not all be present in `public/images/` yet. Missing files show as broken textures or 404s, not a failed build.
 

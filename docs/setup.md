@@ -49,7 +49,8 @@ Place these under `public/` (served from `/`):
 
 - `models/airplane/model.glb` — [`Airplane.jsx`](../src/components/Airplane.jsx)
 - `models/cloud/model.gltf` — [`Cloud.jsx`](../src/components/Cloud.jsx)
-- `fonts/Pacifico-Regular.ttf` — [`TextSection.jsx`](../src/components/TextSection.jsx)
+- `fonts/DMSerifDisplay-Regular.ttf` — [`TextSection.jsx`](../src/components/TextSection.jsx) titles
+- `fonts/Inter-Regular.ttf` — [`TextSection.jsx`](../src/components/TextSection.jsx) subtitles
 - `fonts/Helvetica.ttf` — [`src/index.css`](../src/index.css)
 - `github.ico` — [`index.html`](../index.html) favicon
 - Images used by pages and the scene, including:

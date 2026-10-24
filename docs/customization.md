@@ -38,7 +38,7 @@ Edit `curvePoints` in Experience (spacing is `CURVE_DISTANCE` = 250 on Z). After
 
 - Keep `textSections` and `<Image>` positions tied to `curvePoints[n]`.
 - Re-cluster `clouds` around the new bends.
-- If the path is much longer or shorter, retune `ScrollControls` in [`App.jsx`](../src/App.jsx): `pages={play ? 38 : 0}`. That number is scroll *input* length; the plane still follows smoothed progress on the curve.
+- If the path is much longer or shorter, retune `ScrollControls` in [`App.jsx`](../src/App.jsx): `pages={play ? 38 : 0}`. That number is scroll _input_ length; the plane still follows smoothed progress on the curve.
 - Feel knobs in Experience: `AIRPLANE_MAX_SPEED`, `AIRPLANE_CATCHUP_GAIN`, `FRICTION_DISTANCE`, `AIRPLANE_MAX_YAW_RATE`, `CURVE_LOOKAHEAD_DISTANCE`, `END_PROGRESS`.
 
 Sky colors: GSAP `backgroundColors` timeline in Experience. Keep intro/page gradients in `screens.css` and `index.css` in sync with the start colors (`#0d75f8` → `#abaadd`).
@@ -47,4 +47,4 @@ Sky colors: GSAP `backgroundColors` timeline in Experience. Keep intro/page grad
 
 - Airplane GLB: [`src/components/Airplane.jsx`](../src/components/Airplane.jsx) (`./models/airplane/model.glb`)
 - Cloud GLTF: [`src/components/Cloud.jsx`](../src/components/Cloud.jsx)
-- 3D title font: [`src/components/TextSection.jsx`](../src/components/TextSection.jsx) (`./fonts/Pacifico-Regular.ttf`)
+- 3D title / subtitle fonts: [`src/components/TextSection.jsx`](../src/components/TextSection.jsx) (`./fonts/DMSerifDisplay-Regular.ttf` titles, `./fonts/Inter-Regular.ttf` subtitles — same pair as the start page)
