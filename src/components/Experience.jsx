@@ -18,6 +18,56 @@ const CURVE_AHEAD_CAMERA = 0.008;
 const CURVE_AHEAD_AIRPLANE = 0.02;
 const AIRPLANE_MAX_ANGLE = 35;
 const FRICTION_DISTANCE = 100;
+const OPEN_AIR_FRICTION = 3;
+// Aggressive scrolling cruises here instead of speeding up with the scroll gap.
+const AIRPLANE_MAX_SPEED = 260;
+// How hard the plane chases the scroll target (per second, relative to gap).
+const AIRPLANE_CATCHUP_GAIN = 7;
+// Tight bends slow the cruise so the camera does not whip through the turn.
+const AIRPLANE_MAX_YAW_RATE = 7;
+// Shorter lookahead so the plane only brakes right before a bend, not long before it.
+const CURVE_LOOKAHEAD_DISTANCE = 60;
+// Slowest speed factor near a text section (fraction of open-air speed).
+const MIN_TEXT_FRICTION = 0.25;
+const CURVATURE_SAMPLES = 5;
+// Plane progress (0-1 along the curve) at which the end screen is triggered.
+const END_PROGRESS = 0.995;
+
+const _tangentA = new THREE.Vector3();
+const _tangentB = new THREE.Vector3();
+
+function upcomingCurvature(curve, curveLength, u, direction) {
+  const lookahead = CURVE_LOOKAHEAD_DISTANCE / curveLength;
+  const origin = THREE.MathUtils.clamp(u, 0, 1);
+  let peak = 0;
+  let prevU = origin;
+  curve.getTangentAt(prevU, _tangentA);
+  if (_tangentA.lengthSq() < 1e-8) return 0;
+
+  for (let i = 1; i <= CURVATURE_SAMPLES; i++) {
+    const nextU = THREE.MathUtils.clamp(
+      origin + direction * lookahead * (i / CURVATURE_SAMPLES),
+      0,
+      1
+    );
+    const arc = Math.abs(nextU - prevU) * curveLength;
+    if (arc < 1e-3) break;
+
+    curve.getTangentAt(nextU, _tangentB);
+    if (_tangentB.lengthSq() < 1e-8) break;
+
+    const dTheta = Math.acos(
+      THREE.MathUtils.clamp(_tangentA.dot(_tangentB), -1, 1)
+    );
+    if (Number.isFinite(dTheta)) {
+      peak = Math.max(peak, dTheta / arc);
+    }
+    _tangentA.copy(_tangentB);
+    prevU = nextU;
+  }
+
+  return peak;
+}
 
 export const Experience = () => {
   const curvePoints = useMemo(
@@ -32,6 +82,8 @@ export const Experience = () => {
       new THREE.Vector3(0, 0, -7 * CURVE_DISTANCE),
       new THREE.Vector3(0, 0, -8 * CURVE_DISTANCE),
       new THREE.Vector3(0, 0, -9 * CURVE_DISTANCE),
+      new THREE.Vector3(0, 0, -10 * CURVE_DISTANCE),
+      new THREE.Vector3(0, 0, -11 * CURVE_DISTANCE),
     ],
     []
   );
@@ -40,8 +92,17 @@ export const Experience = () => {
   const lineMaterialRef = useRef();
 
   const curve = useMemo(() => {
-    return new THREE.CatmullRomCurve3(curvePoints, false, "catmullrom", 0.5);
-  }, []);
+    const nextCurve = new THREE.CatmullRomCurve3(
+      curvePoints,
+      false,
+      "catmullrom",
+      0.5
+    );
+    // Cache arc length so scroll progress maps to distance, not control points.
+    nextCurve.arcLengthDivisions = 2000;
+    nextCurve.getLengths(2000);
+    return nextCurve;
+  }, [curvePoints]);
 
   const textSections = useMemo(() => {
     return [
@@ -83,8 +144,8 @@ export const Experience = () => {
           curvePoints[5].y,
           curvePoints[5].z - 12
         ),
-        title: "Boltshift",
-        subtitle: `A decentralized peer to peer loaning system built on the Ethereum blockchain using Solidty, Hardhat and Next.js`,
+        title: "MessIT",
+        subtitle: `A Progressive Web App used daily by 10,000+ VIT students to check dynamic mess menus, built with Next.js at VinnovateIT`,
       },
       {
         cameraRailDist: 1.5,
@@ -93,8 +154,8 @@ export const Experience = () => {
           curvePoints[6].y,
           curvePoints[6].z - 12
         ),
-        title: "LaserTag 23",
-        subtitle: `I built an online portal for streamlining slot booking for event participants and also included an admin panel for the event coordinators`,
+        title: "Shared Space",
+        subtitle: `A private space for two to share notes, journals, reminders and a calendar. Installable as a PWA with offline sync and web push`,
       },
       {
         cameraRailDist: 1.5,
@@ -103,20 +164,9 @@ export const Experience = () => {
           curvePoints[7].y,
           curvePoints[7].z - 12
         ),
-        title: "Gdrive 3.0",
-        subtitle: `A blockchain based IPFS file sharing system built on the Ethereum blockhain.`,
+        title: "TS Blockchain",
+        subtitle: `A Proof-of-Work blockchain built from scratch in TypeScript, powering DID-based auth across Dockerised nodes synced via Redis Pub/Sub`,
       },
-      {
-        cameraRailDist: 1.5,
-        position: new Vector3(
-          curvePoints[8].x + 3.5,
-          curvePoints[8].y,
-          curvePoints[8].z - 12
-        ),
-        title: "Other works:",
-        subtitle: `A list of my other work.`,
-      },
-      
     ];
   }, []);
 
@@ -291,18 +341,18 @@ export const Experience = () => {
       {
         scale: new Vector3(3, 3, 3),
         position: new Vector3(
-          curvePoints[7].x + 12,
-          curvePoints[7].y - 5,
-          curvePoints[7].z + 60
+          curvePoints[11].x + 12,
+          curvePoints[11].y - 5,
+          curvePoints[11].z + 60
         ),
         rotation: new Euler(-Math.PI / 4, -Math.PI / 6, 0),
       },
       {
         scale: new Vector3(3, 3, 3),
         position: new Vector3(
-          curvePoints[7].x - 12,
-          curvePoints[7].y + 5,
-          curvePoints[7].z + 120
+          curvePoints[11].x - 12,
+          curvePoints[11].y + 5,
+          curvePoints[11].z + 120
         ),
         rotation: new Euler(Math.PI / 4, Math.PI / 6, 0),
       },
@@ -323,6 +373,7 @@ export const Experience = () => {
   const camera = useRef();
   const scroll = useScroll();
   const lastScroll = useRef(0);
+  const flightSpeed = useRef(0);
 
   const { play, setHasScroll, end, setEnd } = usePlay();
 
@@ -365,7 +416,7 @@ export const Experience = () => {
 
     const scrollOffset = Math.max(0, scroll.offset);
 
-    let friction = 3;
+    let friction = OPEN_AIR_FRICTION;
     let resetCameraRail = true;
     // LOOK TO CLOSE TEXT SECTIONS
     textSections.forEach((textSection) => {
@@ -374,42 +425,107 @@ export const Experience = () => {
       );
 
       if (distance < FRICTION_DISTANCE) {
-        friction = Math.max(distance / FRICTION_DISTANCE, 0.1);
+        friction = Math.min(
+          friction,
+          Math.max(distance / FRICTION_DISTANCE, MIN_TEXT_FRICTION) *
+            OPEN_AIR_FRICTION
+        );
         const targetCameraRailPosition = new Vector3(
           (1 - distance / FRICTION_DISTANCE) * textSection.cameraRailDist,
           0,
           0
         );
-        cameraRail.current.position.lerp(targetCameraRailPosition, delta);
+        cameraRail.current.position.lerp(
+          targetCameraRailPosition,
+          Math.min(delta * 3, 1)
+        );
         resetCameraRail = false;
       }
     });
     if (resetCameraRail) {
       const targetCameraRailPosition = new Vector3(0, 0, 0);
-      cameraRail.current.position.lerp(targetCameraRailPosition, delta);
+      cameraRail.current.position.lerp(
+        targetCameraRailPosition,
+        Math.min(delta * 3, 1)
+      );
     }
 
-    // CALCULATE LERPED SCROLL OFFSET
-    let lerpedScrollOffset = THREE.MathUtils.lerp(
-      lastScroll.current,
-      scrollOffset,
-      delta * friction
+    // Chase the scroll target at a capped world speed. The old lerp sped up
+    // in proportion to the gap, so a hard flick cut across bends.
+    const dt = Math.min(delta, 0.05);
+    const curveLength = curve.getLength();
+    const offsetError = scrollOffset - lastScroll.current;
+    const direction = Math.sign(offsetError);
+    const frictionScale = friction / OPEN_AIR_FRICTION;
+    // Higher gain = the plane closes the gap to the scroll target faster
+    // (less of a long, floaty tail at the end of each scroll).
+    const proportionalSpeed =
+      Math.abs(offsetError) * AIRPLANE_CATCHUP_GAIN * frictionScale * curveLength;
+    let targetSpeed =
+      direction *
+      Math.min(proportionalSpeed, AIRPLANE_MAX_SPEED * frictionScale);
+
+    if (direction !== 0) {
+      const curvature = upcomingCurvature(
+        curve,
+        curveLength,
+        lastScroll.current,
+        direction
+      );
+      if (curvature > 1e-4) {
+        const yawLimited = AIRPLANE_MAX_YAW_RATE / curvature;
+        targetSpeed = direction * Math.min(Math.abs(targetSpeed), yawLimited);
+      }
+    }
+
+    // Reversing: drop the old momentum instead of slowly braking through zero,
+    // otherwise the plane keeps drifting forward before it starts flying back.
+    const reversing =
+      direction !== 0 &&
+      flightSpeed.current !== 0 &&
+      Math.sign(flightSpeed.current) !== direction;
+    if (reversing) {
+      flightSpeed.current = 0;
+    }
+
+    const braking = Math.abs(targetSpeed) < Math.abs(flightSpeed.current);
+    const response = braking ? 14 : 20;
+    flightSpeed.current +=
+      (targetSpeed - flightSpeed.current) * (1 - Math.exp(-response * dt));
+
+    let stepWorld = flightSpeed.current * dt;
+    const remainingWorld = offsetError * curveLength;
+    if (Math.abs(stepWorld) > Math.abs(remainingWorld)) {
+      stepWorld = remainingWorld;
+      flightSpeed.current = 0;
+    }
+
+    const lerpedScrollOffset = THREE.MathUtils.clamp(
+      lastScroll.current + stepWorld / curveLength,
+      0,
+      1
     );
-    // PROTECT BELOW 0 AND ABOVE 1
-    lerpedScrollOffset = Math.min(lerpedScrollOffset, 1);
-    lerpedScrollOffset = Math.max(lerpedScrollOffset, 0);
 
     lastScroll.current = lerpedScrollOffset;
     tl.current.seek(lerpedScrollOffset * tl.current.duration());
 
-    const curPoint = curve.getPoint(lerpedScrollOffset);
+    if (typeof window !== "undefined") {
+      window.__flight = {
+        speed: flightSpeed.current,
+        offset: lerpedScrollOffset,
+        x: cameraGroup.current?.position.x ?? 0,
+        z: cameraGroup.current?.position.z ?? 0,
+      };
+    }
+
+    const curPoint = curve.getPointAt(lerpedScrollOffset);
 
     // Follow the curve points
     cameraGroup.current.position.lerp(curPoint, delta * 24);
 
     // Make the group look ahead on the curve
 
-    const lookAtPoint = curve.getPoint(
+    const lookAtPoint = curve.getPointAt(
       Math.min(lerpedScrollOffset + CURVE_AHEAD_CAMERA, 1)
     );
 
@@ -427,7 +543,9 @@ export const Experience = () => {
 
     // Airplane rotation
 
-    const tangent = curve.getTangent(lerpedScrollOffset + CURVE_AHEAD_AIRPLANE);
+    const tangent = curve.getTangentAt(
+      Math.min(lerpedScrollOffset + CURVE_AHEAD_AIRPLANE, 1)
+    );
 
     const nonLerpLookAt = new Group();
     nonLerpLookAt.position.copy(curPoint);
@@ -462,14 +580,20 @@ export const Experience = () => {
         angle
       )
     );
-    airplane.current.quaternion.slerp(targetAirplaneQuaternion, delta * 2);
+    airplane.current.quaternion.slerp(
+      targetAirplaneQuaternion,
+      Math.min(delta * 6, 1)
+    );
 
-    if (
-      cameraGroup.current.position.z <
-      curvePoints[curvePoints.length - 1].z + 100
-    ) {
+    // Drive the custom progress bar from the plane's actual (smoothed) progress.
+    document.documentElement.style.setProperty(
+      "--flight-progress",
+      lerpedScrollOffset.toFixed(4)
+    );
+
+    // End only when the plane itself reaches the end of the curve.
+    if (lerpedScrollOffset >= END_PROGRESS && !end) {
       setEnd(true);
-      planeOutTl.current.play();
     }
   });
 
@@ -545,6 +669,13 @@ export const Experience = () => {
     }
   }, [play]);
 
+  // Fly the plane out whenever the journey ends (reached by flight or skipped).
+  useEffect(() => {
+    if (end) {
+      planeOutTl.current?.play();
+    }
+  }, [end]);
+
   return useMemo(
     () => (
       <>
@@ -580,10 +711,9 @@ export const Experience = () => {
         <Image imagePath="/images/about.jpg" position={[curvePoints[2].x-3,curvePoints[2].y,curvePoints[2].z]} link="https://www.linkedin.com/in/manas-laud-5183a5254/"/>
 
         <Image imagePath="/images/gravitas.jpg" position={[curvePoints[4].x-3,curvePoints[4].y,curvePoints[4].z]} link="https://gravitas.vit.ac.in/"/>
-        <Image imagePath="/images/boltshift.png" position={[curvePoints[5].x-3,curvePoints[5].y,curvePoints[5].z]} link="https://srm-hack.vercel.app/"/>
-        <Image imagePath="/images/lasertag.jpg" position={[curvePoints[6].x-3,curvePoints[6].y,curvePoints[6].z]} link="https://lasertag.csivit.com/"/>
-        <Image imagePath="/images/gdrive.jpg" position={[curvePoints[7].x-3,curvePoints[7].y,curvePoints[7].z]} link="https://file-share-peach.vercel.app/"/>
-        <Image imagePath="/images/morework.jpg" position={[curvePoints[8].x-3,curvePoints[8].y,curvePoints[8].z]} link="https://animation-text-6a3s.vercel.app/"/>
+        <Image imagePath="/images/messit.jpg" position={[curvePoints[5].x-3,curvePoints[5].y,curvePoints[5].z]} link="https://messit.vinnovateit.com/"/>
+        <Image imagePath="/images/sharedspace.jpg" position={[curvePoints[6].x-3,curvePoints[6].y,curvePoints[6].z]} link="https://sharing-ashy.vercel.app/"/>
+        <Image imagePath="/images/ts-blockchain.jpg" position={[curvePoints[7].x-3,curvePoints[7].y,curvePoints[7].z]} link="https://github.com/manaslaud/typescript-blockchain"/>
         <group position-y={-2}>
           <mesh>
             <extrudeGeometry
