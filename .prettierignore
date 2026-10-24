@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-ssr
+public
+.husky
+package-lock.json
+yarn.lock
+*.glb
+*.gltf
+*.woff
+*.woff2
+*.ttf
+*.ico
