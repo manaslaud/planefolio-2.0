@@ -17,28 +17,27 @@ Freelance/project clients are a secondary audience ("Available for projects" bad
 
 ## Product Purpose
 
-Manas Laud's portfolio as a scroll-driven 3D flight: start on a runway, scroll to fly a plane along a path past in-world project stops, and land on an end card. Work, About, Projects, and Docs are full-screen hash-routed pages over the canvas. Success: a recruiter can quickly understand who Manas is and what he has shipped, and a peer comes away impressed by the build.
+Manas Laud's portfolio as a scroll-driven 3D flight: start on a runway, scroll to fly a plane along a path past in-world project stops, and land on an end card. Work, About, Projects, and Blog are full-screen hash-routed pages over the canvas. Success: a recruiter can quickly understand who Manas is and what he has shipped, and a peer comes away impressed by the build.
 
 ## Positioning
 
-Full-stack, both sides with equal weight: systems depth (blockchain infrastructure, indexers, data pipelines, ClickHouse, Kubernetes) and front-end / 3D craft. The flight itself is the proof of the craft half; Work and Projects carry the systems half.
+Full-stack software engineer first: backend services, data pipelines (indexers, ClickHouse, PostgreSQL), infrastructure (Kubernetes, Docker), and the apps on top of them. The 3D flight is the vehicle for the portfolio, not the pitch; copy does not sell creative or 3D work. (Changed 2026-12-01 from an equal systems/3D split, at the user's request.)
 
 ## Operating Context
 
 - Desktop scroll (wheel/trackpad) and mobile touch; the native scrollbar is hidden and a flight progress bar tracks progress.
 - Visitors may skip the flight entirely via nav links or the skip button and land on the pages directly.
-- Pages are shareable by hash (`#work`, `#about`, `#projects`, `#docs`).
+- Pages are shareable by hash (`#work`, `#about`, `#projects`, `#blog`).
 
 ## Capabilities and Constraints
 
-- Vite + React + React Three Fiber, drei, GSAP. No CMS, router library, or env config.
-- Content lives in several components (Overlay, Experience, Work, About, Projects, Docs) and must be kept in sync by hand.
+- Vite + React + React Three Fiber, drei, GSAP. Blog posts come from a private Sanity dataset via Vercel functions (`SANITY_TOKEN`, server-only). No router library.
+- Content lives in several components (Overlay, Experience, Work, About, Projects; blog posts in Sanity) and must be kept in sync by hand.
 - **Must preserve:**
   - Scroll-to-fly is the core experience; pages stay overlays on the canvas.
   - A skip-to-content path: Work, About, and Projects are always reachable without flying.
   - Reduced-motion support: respect `prefers-reduced-motion`. **Open:** not implemented in CSS yet.
   - Factual copy is locked: role dates, metrics, and project claims are not changed without asking.
-- **Open:** the hero headline ("Building immersive experiences for the web") leans creative-front-end only and does not yet reflect the full-stack positioning above.
 
 ## Brand Commitments
 
@@ -57,8 +56,9 @@ Full-stack, both sides with equal weight: systems depth (blockchain infrastructu
 
 1. The flight is the signature. Never let it block access to the content.
 2. Show, don't claim: real metrics and shipped work over adjectives.
-3. Equal weight to systems and craft. Neither half is decoration for the other.
-4. One source of truth per fact; when copy changes, update every place it appears.
+3. Lead with full-stack and systems experience. The flight frames it; it is not the subject.
+4. Keep bio copy minimal: a name, a one-line role, two short paragraphs at most.
+5. One source of truth per fact; when copy changes, update every place it appears.
 
 ## Accessibility & Inclusion
 
