@@ -78,9 +78,10 @@ export const About = () => {
             them.
           </p>
           <p className="project-card__description">
-            At Luganodes I work on production staking systems and large-scale
-            data pipelines: optimizing RPC usage, migrating billions of records
-            to ClickHouse, and keeping indexers reliable.
+            I work across the stack, from APIs, databases, and infrastructure to
+            the interfaces people use, and I care most about systems that stay
+            fast and reliable as they grow. I'm currently a software engineer at
+            Luganodes.
           </p>
           <div className="about__actions">
             <a
