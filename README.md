@@ -10,8 +10,7 @@ The npm package name is still `r3f-loading-animations` from the original React T
 - In-world titles, billboard images, clouds, and a GSAP sky color timeline
 - Intro, in-flight HUD, and outro overlay in [`src/components/Overlay.jsx`](src/components/Overlay.jsx)
 - Hash-routed pages for Work, About, Projects, Blog, and Docs
-- Blog posts from Sanity (project `aq1u7dti`, dataset `production`); the studio lives in `studio/`
-- No environment variables
+- Blog posts from a private Sanity dataset (project `aq1u7dti`, dataset `production`), served through Vercel functions in `api/`; the studio lives in `studio/`
 
 ## Prerequisites
 
@@ -40,7 +39,7 @@ Yarn equivalent: `yarn` then `yarn dev` / `yarn build` / `yarn preview`.
 
 Prettier is the formatter (`.prettierrc`). After `npm install`, Husky installs a Git pre-commit hook that runs lint-staged and formats staged `js` / `jsx` / `json` / `css` / `md` / `html` / `yml` files. Use `npm run format` once if you want to normalize the whole tree.
 
-There are **no env vars**. Configuration is code and files under `public/`.
+The blog needs one env var, `SANITY_TOKEN`: a Sanity read token (Viewer role). Copy `.env.example` to `.env` for local dev, and set it in the Vercel project's environment variables for deploys. It is server-only: `npm run dev` runs the `api/` functions itself, and the token never reaches the browser. Everything else is code and files under `public/`.
 
 ## Static assets
 

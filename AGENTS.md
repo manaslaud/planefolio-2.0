@@ -6,7 +6,7 @@ Read [`docs/architecture.md`](docs/architecture.md) and [`docs/customization.md`
 
 ## Commands
 
-Prefer **npm** (`npm run dev` / `build` / `preview` / `format` / `format:check`). Node 18+. No env vars. Prettier is in `.prettierrc`; Husky + lint-staged format staged files on commit.
+Prefer **npm** (`npm run dev` / `build` / `preview` / `format` / `format:check`). Node 18+. One env var: `SANITY_TOKEN` in `.env` (see `.env.example`), server-only. Prettier is in `.prettierrc`; Husky + lint-staged format staged files on commit.
 
 Both `package-lock.json` and `yarn.lock` exist — do not mix managers in one session, and do not “fix” lockfiles unless the user asked.
 
@@ -16,7 +16,8 @@ Both `package-lock.json` and `yarn.lock` exist — do not mix managers in one se
 src/main.jsx                 PlayProvider, CSS
 src/App.jsx                  Canvas + Overlay + Page
 src/constants.js             GitHub / LinkedIn only
-src/sanity.js                Sanity client + blog GROQ queries (project aq1u7dti / production)
+src/sanity.js                Browser fetch helpers for /api/posts and /api/post
+api/                         Vercel functions; _sanity.js holds the token, client and GROQ (private dataset aq1u7dti / production)
 src/contexts/Play.jsx        play / end / hasScroll / activePage + hash
 src/components/Experience.jsx  path, camera, plane, text, billboards
 src/components/Overlay.jsx   intro, HUD, outro
@@ -46,5 +47,6 @@ docs/                        human-facing architecture / setup / customization
 - Do not treat `sim_tmp.cjs` as app code (offline curve/speed experiment).
 - Do not add `@react-three/postprocessing` usage without intent — it is already an unused dependency.
 - Do not re-enable `OrbitControls` in Experience unless debugging.
-- Sanity is the CMS for blog posts only. Do not move other content into it, or add a router library or env-based config, unless asked.
+- Sanity is the CMS for blog posts only. Do not move other content into it, or add a router library, unless asked.
+- The `production` dataset is private. `SANITY_TOKEN` is read only in `api/`; never give it a `VITE_` prefix or import `api/_sanity.js` from `src/`, or it ships to the browser.
 - Do not dump unrelated edits into one commit; use conventional messages (`feat`, `fix`, `chore`, `docs`, `refactor`).

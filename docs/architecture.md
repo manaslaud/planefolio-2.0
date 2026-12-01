@@ -68,6 +68,18 @@ Content is **not** centralized. These can drift:
 | [`About.jsx`](../src/components/About.jsx)       | Bio and skills                                          |
 | [`Docs.jsx`](../src/components/Docs.jsx)         | In-app how-it-works page                                |
 | [`Blog.jsx`](../src/components/Blog.jsx)         | Post list and post view, fetched from Sanity            |
-| [`sanity.js`](../src/sanity.js)                  | Read-only Sanity client and GROQ queries                |
+| [`sanity.js`](../src/sanity.js)                  | Browser helpers that call `/api/posts` and `/api/post`  |
 
 The 3D scene currently has five billboard stops; the Projects page lists more cards. Treat Experience as the flight narrative and Projects as the full list.
+
+## Blog data flow
+
+The `production` dataset is private. The browser never talks to Sanity:
+
+```mermaid
+flowchart LR
+  blog[Blog.jsx] -->|fetch| api["/api/posts, /api/post (Vercel functions)"]
+  api -->|SANITY_TOKEN, published perspective| sanity[(Sanity production)]
+```
+
+`api/_sanity.js` holds the client, token and GROQ queries. In `npm run dev`, a small plugin in `vite.config.js` runs the same handlers, so no Vercel CLI is needed. Responses are cached at Vercel's edge for 60 seconds. Asset files (images, videos) stay on public `cdn.sanity.io` URLs even though documents are private.
