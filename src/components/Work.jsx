@@ -9,73 +9,16 @@ const roles = [
     org: "Luganodes",
     period: "Aug 2025 – Present",
     link: "https://www.luganodes.com",
-    stints: [
-      {
-        role: "Software Engineer I",
-        kind: "Full-time",
-        period: "Jun 2026 – Present",
-      },
-      {
-        role: "Software Engineer Intern",
-        kind: "Internship",
-        period: "Aug 2025 – Jun 2026",
-      },
-    ],
+    role: "Software Engineer I",
+    kind: "Full-time",
     description:
       "Production blockchain infrastructure and Web3 applications across Ethereum, Solana, Monad, Polkadot, and other ecosystems.",
-    highlights: [
-      {
-        index: "01",
-        title: "Ethereum Indexer",
-        tags: ["ClickHouse", "Ethereum", "Reliability"],
-        text: "Optimized Ethereum staking indexer handling **216M+ daily attestation-reward rows** and ~750 GB of Postgres data. Hardened HTTP ingestion against rate limits, compression failures, and restarts; migrated reward data to ClickHouse in 100K-row chunks and implemented durable MEV sync cursors. Reduced compressed data growth to **~0.64 GB/day**, targeting **$1,500/month in savings**.",
-      },
-      {
-        index: "02",
-        title: "Company Website",
-        tags: ["Next.js", "Strapi v5", "SEO", "Vercel"],
-        text: "Led the website redesign with marketing and design, shipping a refreshed brand plus performance and SEO gains. Moved the blog to SSG and ISR, cutting Vercel costs from **$50+** to about **$35–40** a month.",
-      },
-      {
-        index: "03",
-        title: "Internal Dashboard",
-        tags: ["Next.js", "Kubernetes", "PostgreSQL", "Slack Alerts"],
-        text: "Maintain the internal dashboard that BD and marketing use to track assets under management across chains, ETH and SOL APR, and staking activity. Built the AuM section and deployed the app and Postgres on Kubernetes behind Tailscale. Scheduled collectors backfill history and send Slack alerts on large stakes and unstakes. I also review changes and mentor interns working on it.",
-      },
-      {
-        index: "04",
-        title: "Staking & Indexer Reliability",
-        tags: ["Monad", "Ethereum", "Ledger Enterprise", "Polkadot"],
-        points: [
-          {
-            label: "Monad",
-            text: "Built an optimized staking service that cut RPC traffic by 70% and load times by 55%.",
-          },
-          {
-            label: "Ethereum",
-            text: "Fixed full exits for 0x02 validators, added Ledger Enterprise auth inside a locked-down iframe, and shipped stVaults to mainnet.",
-          },
-          {
-            label: "Polkadot",
-            text: "Restored an indexer that had been down for months after the AssetHub migration, in 1–2 days.",
-          },
-        ],
-      },
-      {
-        index: "05",
-        title: "Other Work",
-        tags: ["Security", "Maintenance"],
-        points: [
-          {
-            label: "Security",
-            text: "Patched Next.js CVEs, ran urgent dependency upgrades",
-          },
-          {
-            label: "Maintenance",
-            text: "Handled critical upgrades and reliability fixes across staking apps, chain infrastructure and handled audit reporting related services.",
-          },
-        ],
-      },
+    points: [
+      "**Ethereum staking indexer:** optimized ingestion and moved reward data to ClickHouse, handling 216M+ rows a day and cutting storage growth to ~0.64 GB/day (targeting $1,500/month in savings).",
+      "**Monad staking dApp:** built the staking dApp behind the Luganodes Monad validator; all of its ~147M MON stake, from 24 delegators, came through the dApp, making it #23 by stake in the active set (Dec 2026).",
+      "**luganodes.com:** lead developer; shipped transparent looping 3D video that works in every major browser and on iOS (HEVC and VP9 with alpha), and set up thorough site analytics.",
+      "**Internal dashboard:** the company's internal metrics dashboard, used across teams for AuM, validator, APR and marketing numbers across proof-of-stake chains; built the app, its cron collectors and its deployment setup.",
+      "**Upgrades and reporting:** handled critical security upgrades and maintenance across staking apps, and the audit reporting services.",
     ],
   },
   {
@@ -280,6 +223,14 @@ export const Work = () => {
                     {renderCopy(paragraph)}
                   </p>
                 ))}
+
+              {item.points && (
+                <ul className="timeline__points">
+                  {item.points.map((point) => (
+                    <li key={point}>{renderCopy(point)}</li>
+                  ))}
+                </ul>
+              )}
 
               {item.highlights && (
                 <div className="timeline__highlights">
