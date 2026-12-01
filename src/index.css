@@ -822,138 +822,6 @@ body {
   text-decoration: underline;
 }
 
-/* DOCS */
-.docs__toc {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin: -16px auto 40px;
-}
-
-.docs__toc button {
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  font-family: "Inter", sans-serif;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition:
-    background 0.25s ease,
-    color 0.25s ease;
-}
-
-.docs__toc button:hover {
-  background: #fff;
-  color: #0d75f8;
-}
-
-.docs__section {
-  max-width: 760px;
-  margin: 0 auto 20px;
-  padding: 32px 36px;
-  color: #fff;
-}
-
-.docs__title {
-  font-family: "DM Serif Display", serif;
-  font-weight: 400;
-  font-size: 1.7rem;
-  margin: 8px 0 14px;
-}
-
-.docs__lead {
-  font-size: 1.02rem;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.9);
-  margin: 0 0 18px;
-}
-
-.docs__list {
-  margin: 0;
-  padding-left: 1.15rem;
-  display: grid;
-  gap: 10px;
-  color: rgba(255, 255, 255, 0.9);
-  line-height: 1.55;
-}
-
-.docs__list strong {
-  color: #fff;
-}
-
-.docs__chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 18px;
-}
-
-.docs__chip {
-  padding: 7px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  font-family: "Inter", ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.82rem;
-  cursor: pointer;
-  transition:
-    background 0.25s ease,
-    color 0.25s ease;
-}
-
-.docs__chip:hover,
-.docs__chip--static {
-  cursor: default;
-}
-
-.docs__chip:not(.docs__chip--static):hover {
-  background: #fff;
-  color: #0d75f8;
-  cursor: pointer;
-}
-
-.docs__section code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.9em;
-  padding: 0.1em 0.4em;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.16);
-}
-
-.docs__grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  max-width: 960px;
-  margin: 0 auto;
-}
-
-.docs__card {
-  padding: 24px 26px;
-  color: #fff;
-}
-
-.docs__card-title {
-  font-family: "DM Serif Display", serif;
-  font-weight: 400;
-  font-size: 1.25rem;
-  margin: 0 0 10px;
-}
-
-.docs__card-body {
-  margin: 0;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.88);
-}
-
 /* RESPONSIVE */
 
 /* Blog (#blog) — content from Sanity */
@@ -1424,6 +1292,8 @@ video.rt-media {
 
 .rt-table table {
   width: 100%;
+  /* Narrow screens scroll the frame sideways instead of crushing columns */
+  min-width: 32rem;
   border-collapse: collapse;
   font-size: 0.95rem;
   line-height: 1.5;
@@ -1432,6 +1302,7 @@ video.rt-media {
 
 .rt-table th,
 .rt-table td {
+  min-width: 9rem;
   padding: 12px 16px;
   text-align: left;
   vertical-align: top;
@@ -1596,18 +1467,6 @@ video.rt-media {
 
   .project-card__title {
     font-size: 1.3rem;
-  }
-
-  .docs__section {
-    padding: 24px 20px;
-  }
-
-  .docs__title {
-    font-size: 1.35rem;
-  }
-
-  .docs__grid {
-    grid-template-columns: 1fr;
   }
 }
 

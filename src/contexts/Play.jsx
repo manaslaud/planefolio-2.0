@@ -8,11 +8,14 @@ import {
 
 const Context = createContext();
 
-// Dedicated full-screen pages, addressable via the URL hash (#work, #about, #projects, #blog, #docs)
-export const PAGES = ["work", "about", "projects", "blog", "docs"];
+// Dedicated full-screen pages, addressable via the URL hash (#work, #about, #projects, #blog)
+export const PAGES = ["work", "about", "projects", "blog"];
+// Old links: the Docs page became a blog post.
+const REDIRECTS = { docs: "blog" };
 
 const pageFromHash = () => {
-  const hash = window.location.hash.replace("#", "");
+  const raw = window.location.hash.replace("#", "");
+  const hash = REDIRECTS[raw] || raw;
   return PAGES.includes(hash) ? hash : null;
 };
 

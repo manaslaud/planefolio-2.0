@@ -3,7 +3,6 @@ import { GITHUB_URL, LINKEDIN_URL } from "../constants";
 import { PAGES, usePlay } from "../contexts/Play";
 import { About } from "./About";
 import { Blog } from "./Blog";
-import { Docs } from "./Docs";
 import { Projects } from "./Projects";
 import { Work } from "./Work";
 
@@ -12,17 +11,15 @@ const LABELS = {
   about: "About",
   projects: "Projects",
   blog: "Blog",
-  docs: "Docs",
 };
 const CONTENT = {
   work: Work,
   about: About,
   projects: Projects,
   blog: Blog,
-  docs: Docs,
 };
 
-// Shared full-screen shell for the dedicated Work / About / Projects / Docs pages.
+// Shared full-screen shell for the dedicated Work / About / Projects / Blog pages.
 export const Page = () => {
   const { activePage, setActivePage } = usePlay();
   const scrollRef = useRef();

@@ -1,7 +1,23 @@
 import { useEffect, useState } from "react";
 import { getPost, getPosts } from "../sanity";
-import { scrollToSection } from "./Docs";
 import { RichText, getHeadings, readingMinutes } from "./RichText";
+
+const scrollToSection = (id) => {
+  const target = document.getElementById(id);
+  const scroller = target?.closest(".page__scroll");
+  if (!target || !scroller) return;
+  // Measure against the scroller, not offsetParent (cards can be positioned)
+  const top =
+    target.getBoundingClientRect().top -
+    scroller.getBoundingClientRect().top +
+    scroller.scrollTop;
+  scroller.scrollTo({
+    top: top - 24,
+    behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth",
+  });
+};
 
 const formatDate = (iso) =>
   new Date(iso).toLocaleDateString("en-GB", {
