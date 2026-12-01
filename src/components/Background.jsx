@@ -30,7 +30,12 @@ export const Background = ({ backgroundColors }) => {
   return (
     <>
       <Sphere scale={[500, 500, 500]} rotation-y={Math.PI / 2}>
-        <LayerMaterial color={"#ffffff"} side={THREE.BackSide}>
+        {/* toneMapped off so the sky is the same white as the pages */}
+        <LayerMaterial
+          color={"#ffffff"}
+          side={THREE.BackSide}
+          toneMapped={false}
+        >
           <Gradient ref={gradientRef} axes={"y"} start={start} end={end} />
         </LayerMaterial>
       </Sphere>

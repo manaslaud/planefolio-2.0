@@ -359,8 +359,8 @@ export const Experience = () => {
 
   const shape = useMemo(() => {
     const shape = new THREE.Shape();
-    shape.moveTo(0, -0.08);
-    shape.lineTo(0, 0.08);
+    shape.moveTo(0, -0.12);
+    shape.lineTo(0, 0.12);
 
     return shape;
   }, [curve]);
@@ -601,8 +601,9 @@ export const Experience = () => {
 
   const tl = useRef();
   const backgroundColors = useRef({
-    colorA: "#0D75F8",
-    colorB: "#abaadd",
+    // Sky walks the page lines: Work blue, About amber, Projects red, Blog ink
+    colorA: "#5d9cf5",
+    colorB: "#d6e7fd",
   });
 
   const planeInTl = useRef();
@@ -613,18 +614,18 @@ export const Experience = () => {
 
     tl.current.to(backgroundColors.current, {
       duration: 1,
-      colorA: "#610BB2",
-      colorB: "#F7461D",
+      colorA: "#ffc72c",
+      colorB: "#fff0c2",
     });
     tl.current.to(backgroundColors.current, {
       duration: 1,
-      colorA: "#610BB2",
-      colorB: "#F7461D",
+      colorA: "#ef5a76",
+      colorB: "#fde0e6",
     });
     tl.current.to(backgroundColors.current, {
       duration: 1,
-      colorA: "#6237D0",
-      colorB: "#645057",
+      colorA: "#7a7a7a",
+      colorB: "#e6e6e6",
     });
 
     tl.current.pause();
@@ -703,31 +704,40 @@ export const Experience = () => {
         </group>
         {/* TEXT */}
         {textSections.map((textSection, index) => (
-          <TextSection {...textSection} key={index} />
+          <TextSection
+            {...textSection}
+            sceneOpacity={sceneOpacity}
+            key={index}
+          />
         ))}
         {/*only change x here for images*/}
         <Image
+          sceneOpacity={sceneOpacity}
           imagePath="/images/about.jpg"
           position={[curvePoints[2].x - 3, curvePoints[2].y, curvePoints[2].z]}
           link="https://www.linkedin.com/in/manas-laud-5183a5254/"
         />
 
         <Image
+          sceneOpacity={sceneOpacity}
           imagePath="/images/gravitas.jpg"
           position={[curvePoints[4].x - 3, curvePoints[4].y, curvePoints[4].z]}
           link="https://gravitas.vit.ac.in/"
         />
         <Image
+          sceneOpacity={sceneOpacity}
           imagePath="/images/messit.jpg"
           position={[curvePoints[5].x - 3, curvePoints[5].y, curvePoints[5].z]}
           link="https://messit.vinnovateit.com/"
         />
         <Image
+          sceneOpacity={sceneOpacity}
           imagePath="/images/sharedspace.jpg"
           position={[curvePoints[6].x - 3, curvePoints[6].y, curvePoints[6].z]}
           link="https://sharing-ashy.vercel.app/"
         />
         <Image
+          sceneOpacity={sceneOpacity}
           imagePath="/images/ts-blockchain.jpg"
           position={[curvePoints[7].x - 3, curvePoints[7].y, curvePoints[7].z]}
           link="https://github.com/manaslaud/typescript-blockchain"
@@ -745,10 +755,13 @@ export const Experience = () => {
               ]}
             />
             <meshStandardMaterial
-              color={"white"}
+              color={"#0d75f8"}
+              emissive={"#0d75f8"}
+              emissiveIntensity={0.85}
+              toneMapped={false}
               ref={lineMaterialRef}
               transparent
-              envMapIntensity={2}
+              envMapIntensity={0}
               onBeforeCompile={fadeOnBeforeCompile}
             />
           </mesh>

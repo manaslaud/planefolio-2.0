@@ -21,8 +21,10 @@ export function Cloud({ sceneOpacity, ...props }) {
       <mesh geometry={nodes.Mball001.geometry}>
         <meshStandardMaterial
           ref={materialRef}
+          color={"#ffffff"}
+          roughness={1}
           onBeforeCompile={fadeOnBeforeCompile}
-          envMapIntensity={2}
+          envMapIntensity={1.2}
           transparent
         />
       </mesh>

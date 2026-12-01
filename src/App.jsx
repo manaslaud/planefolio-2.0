@@ -11,7 +11,7 @@ function App() {
   return (
     <>
       <Canvas>
-        <color attach="background" args={["#ececec"]} />
+        <color attach="background" args={["#ffffff"]} />
         <ScrollControls
           pages={play ? 38 : 0}
           damping={0.1}
