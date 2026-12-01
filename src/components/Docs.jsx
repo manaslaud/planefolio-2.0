@@ -1,4 +1,3 @@
-import { GITHUB_URL } from "../constants";
 import { usePlay } from "../contexts/Play";
 
 const HASH_PAGES = [
@@ -179,12 +178,14 @@ export const Docs = () => {
         </p>
         <a
           className="project-card__cta about__cta"
-          href={GITHUB_URL}
+          href="https://github.com/manaslaud/planefolio-2.0"
           target="_blank"
           rel="noopener noreferrer"
         >
           <span className="project-card__cta-main">Open the source ↗</span>
-          <span className="project-card__cta-sub">github.com/manaslaud</span>
+          <span className="project-card__cta-sub">
+            github.com/manaslaud/planefolio-2.0
+          </span>
         </a>
       </section>
 
