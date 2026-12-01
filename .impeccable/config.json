@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-01T13:59:07.488Z",
+        "reason": "agent: Inter is the incumbent body face recorded in DESIGN.md (typography.body) and docs; font changes are out of scope for the Sanity integration"
+      }
+    ]
+  }
+}
