@@ -1,6 +1,6 @@
 # Planefolio
 
-Manas Laud’s personal portfolio as a scroll-driven 3D flight. Start on the runway, scroll to fly a plane along a Catmull–Rom path, and land on an end card. Work, About, Projects, Blog, and Docs live in full-screen HTML pages on top of the canvas (`#work`, `#about`, `#projects`, `#blog`, `#docs`).
+Manas Laud’s personal portfolio as a scroll-driven 3D flight. Start on the runway, scroll to fly a plane along a Catmull–Rom path, and land on an end card. Work, About, Projects, and Blog live in full-screen HTML pages on top of the canvas (`#work`, `#about`, `#projects`, `#blog`). Old `#docs` links open the blog.
 
 The npm package name is still `r3f-loading-animations` from the original React Three Fiber starting point. The site title is **Manas' Planefolio**.
 
@@ -9,7 +9,7 @@ The npm package name is still `r3f-loading-animations` from the original React T
 - Scroll-to-fly camera and airplane along a spline in [`src/components/Experience.jsx`](src/components/Experience.jsx)
 - In-world titles, billboard images, clouds, and a GSAP sky color timeline
 - Intro, in-flight HUD, and outro overlay in [`src/components/Overlay.jsx`](src/components/Overlay.jsx)
-- Hash-routed pages for Work, About, Projects, Blog, and Docs
+- Hash-routed pages for Work, About, Projects, and Blog
 - Blog posts from a private Sanity dataset (project `aq1u7dti`, dataset `production`), served through Vercel functions in `api/`; the studio lives in `studio/`
 
 ## Prerequisites
@@ -69,7 +69,7 @@ src/
     Experience.jsx      # path, camera, plane, text, images
     Overlay.jsx         # intro, HUD, outro
     Page.jsx            # full-screen shell
-    Work.jsx / About.jsx / Projects.jsx / Docs.jsx
+    Work.jsx / About.jsx / Projects.jsx / Blog.jsx / RichText.jsx
   index.css             # page chrome
   screens.css           # intro / outro / flight HUD
 public/                 # models, fonts, images
@@ -82,8 +82,8 @@ docs/                   # developer notes
 - [Setup](docs/setup.md) — scripts, assets, lockfiles, known leftovers
 - [Customization](docs/customization.md) — copy, hash pages, in-flight stops, curve points
 
-In the running site, open **Docs** or go to `#docs`.
+In the running site, the blog post “How this portfolio works, and how to run your own” (`#blog`) is the reader-facing version of these notes.
 
 ## License
 
-No license file is included. All rights reserved unless you add one.
+[MIT](LICENSE) © 2026 Manas Laud. If you host your own copy, replace the bio, work history, projects and photos with your own.

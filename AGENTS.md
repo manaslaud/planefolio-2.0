@@ -1,6 +1,6 @@
 # Agent notes — Planefolio
 
-Scroll-driven 3D portfolio (Vite + React + React Three Fiber). Plane follows a Catmull–Rom path; Work / About / Projects / Docs are hash-routed HTML pages on top of the canvas.
+Scroll-driven 3D portfolio (Vite + React + React Three Fiber). Plane follows a Catmull–Rom path; Work / About / Projects / Blog are hash-routed HTML pages on top of the canvas.
 
 Read [`docs/architecture.md`](docs/architecture.md) and [`docs/customization.md`](docs/customization.md) before changing flight, pages, or copy. [`CLAUDE.md`](CLAUDE.md) just points here.
 

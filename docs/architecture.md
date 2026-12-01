@@ -14,7 +14,7 @@ flowchart TD
   canvas --> scroll[ScrollControls]
   scroll --> experience[Experience]
   overlay --> intro[Intro HUD outro]
-  page --> pages[Work About Projects Blog Docs]
+  page --> pages[Work About Projects Blog]
 ```
 
 1. [`src/main.jsx`](../src/main.jsx) mounts `PlayProvider` and imports `index.css` + `screens.css`.
@@ -25,12 +25,12 @@ flowchart TD
 
 [`src/contexts/Play.jsx`](../src/contexts/Play.jsx) holds:
 
-| State        | Role                                                                    |
-| ------------ | ----------------------------------------------------------------------- |
-| `play`       | Takeoff. Enables scroll pages and the plane-in animation.               |
-| `end`        | Journey over. Fades the scene, flies the plane out, shows the outro.    |
-| `hasScroll`  | First scroll; hides “Scroll to fly”.                                    |
-| `activePage` | `"work"` \| `"about"` \| `"projects"` \| `"blog"` \| `"docs"` \| `null` |
+| State        | Role                                                                 |
+| ------------ | -------------------------------------------------------------------- |
+| `play`       | Takeoff. Enables scroll pages and the plane-in animation.            |
+| `end`        | Journey over. Fades the scene, flies the plane out, shows the outro. |
+| `hasScroll`  | First scroll; hides “Scroll to fly”.                                 |
+| `activePage` | `"work"` \| `"about"` \| `"projects"` \| `"blog"` \| `null`          |
 
 `PAGES` is the allow-list for hash routes. `setActivePage` writes `#work` (etc.) or clears the hash. `popstate` / `hashchange` stay in sync. Escape closes the open page.
 
@@ -66,7 +66,6 @@ Content is **not** centralized. These can drift:
 | [`Projects.jsx`](../src/components/Projects.jsx) | Project cards (more items than the 3D scene)            |
 | [`Work.jsx`](../src/components/Work.jsx)         | Resume timeline                                         |
 | [`About.jsx`](../src/components/About.jsx)       | Bio and skills                                          |
-| [`Docs.jsx`](../src/components/Docs.jsx)         | In-app how-it-works page                                |
 | [`Blog.jsx`](../src/components/Blog.jsx)         | Post list and post view, fetched from Sanity            |
 | [`sanity.js`](../src/sanity.js)                  | Browser helpers that call `/api/posts` and `/api/post`  |
 
