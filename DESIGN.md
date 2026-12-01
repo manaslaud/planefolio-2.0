@@ -37,6 +37,10 @@ typography:
     fontSize: "0.75rem"
     fontWeight: 600
     letterSpacing: "0.15rem"
+  mono:
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "0.88em"
+    fontWeight: 400
 rounded:
   chip: "6px"
   cta: "16px"
@@ -137,7 +141,7 @@ A monochrome sky palette: blue gradient for atmosphere, white for everything leg
 
 **Display Font:** DM Serif Display (with serif)
 **Body Font:** Inter (with sans-serif)
-**Label/Mono Font:** Inter uppercase for labels; `ui-monospace` only for inline `code` in Docs.
+**Label/Mono Font:** Inter uppercase for labels; the system monospace stack (`mono`) only for code in Docs and blog posts (inline code and code blocks).
 
 **Character:** A warm editorial serif names things (people, projects, roles); a neutral grotesk explains them. The serif is always regular weight (400) with tight tracking.
 
@@ -212,6 +216,19 @@ A white 16px-rounded block with two lines: a bold main label with ↗ and a smal
 ### Flight Progress (signature)
 
 A 2px translucent white rail fixed to the right edge, filled to the plane's smoothed progress. It replaces the hidden native scrollbar during flight.
+
+### Rich Text (blog posts)
+
+The reading surface for Sanity posts: one glass card, body capped at 68ch, 1.05rem Inter at 1.7 line height.
+
+- **Headings:** h2 and h3 in DM Serif (1.75rem, 1.32rem) with more space above than below; h4 is Inter 600.
+- **Quote:** DM Serif at 1.32rem with a large translucent opening quote mark. No side bar.
+- **Highlight:** solid white with sky-blue text, the same inversion as hover states. Text selection uses it too.
+- **Links:** white with a translucent underline (3px offset) that turns solid on hover; external links carry a small arrow icon.
+- **Code block:** a deep-altitude navy panel (16px corners) with a header bar holding the filename or language and a pill Copy button. Syntax colours are sky and lavender tints only, with comments at reduced opacity.
+- **Callout:** full 1px border, translucent fill, and a leading line icon (note, tip, warning). Warning uses a stronger border and a navy fill. Never a one-sided bar.
+- **Table:** rounded bordered frame, uppercase tracked header row, hairline row dividers, tabular numerals; scrolls sideways inside its frame on narrow screens.
+- **Contents:** sticky left column beside the post at 1240px and wider; a bordered block above the post below that.
 
 ## Do's and Don'ts
 
