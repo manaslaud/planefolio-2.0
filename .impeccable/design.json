@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T13:52:32.100757+00:00",
+  "title": "Design System: Manas' Planefolio",
+  "extensions": {
+    "colorMeta": {
+      "sky-blue": {
+        "role": "primary",
+        "displayName": "Sky Blue",
+        "canonical": "#0d75f8",
+        "tonalRamp": [
+          "oklch(15% 0.075 258)",
+          "oklch(25% 0.125 258)",
+          "oklch(38% 0.19 258)",
+          "oklch(50% 0.2 258)",
+          "oklch(62% 0.19 258)",
+          "oklch(74% 0.13 258)",
+          "oklch(85% 0.075 258)",
+          "oklch(95% 0.025 258)"
+        ]
+      },
+      "mid-sky": {
+        "role": "secondary",
+        "displayName": "Mid Sky",
+        "canonical": "#5d93ec",
+        "tonalRamp": [
+          "oklch(15% 0.053 262)",
+          "oklch(25% 0.088 262)",
+          "oklch(38% 0.133 262)",
+          "oklch(50% 0.14 262)",
+          "oklch(62% 0.133 262)",
+          "oklch(74% 0.091 262)",
+          "oklch(85% 0.053 262)",
+          "oklch(95% 0.018 262)"
+        ]
+      },
+      "dusk-lavender": {
+        "role": "secondary",
+        "displayName": "Dusk Lavender",
+        "canonical": "#abaadd",
+        "tonalRamp": [
+          "oklch(15% 0.03 285)",
+          "oklch(25% 0.05 285)",
+          "oklch(38% 0.076 285)",
+          "oklch(50% 0.08 285)",
+          "oklch(62% 0.076 285)",
+          "oklch(74% 0.052 285)",
+          "oklch(85% 0.03 285)",
+          "oklch(95% 0.01 285)"
+        ]
+      },
+      "signal-green": {
+        "role": "tertiary",
+        "displayName": "Signal Green",
+        "canonical": "#22c55e",
+        "tonalRamp": [
+          "oklch(15% 0.068 150)",
+          "oklch(25% 0.112 150)",
+          "oklch(38% 0.171 150)",
+          "oklch(50% 0.18 150)",
+          "oklch(62% 0.171 150)",
+          "oklch(74% 0.117 150)",
+          "oklch(85% 0.068 150)",
+          "oklch(95% 0.022 150)"
+        ]
+      },
+      "cloud-white": {
+        "role": "neutral",
+        "displayName": "Cloud White",
+        "canonical": "#ffffff"
+      },
+      "slate-ink": {
+        "role": "neutral",
+        "displayName": "Slate Ink",
+        "canonical": "#5d6b8a",
+        "tonalRamp": [
+          "oklch(15% 0.019 265)",
+          "oklch(25% 0.031 265)",
+          "oklch(38% 0.048 265)",
+          "oklch(50% 0.05 265)",
+          "oklch(62% 0.048 265)",
+          "oklch(74% 0.033 265)",
+          "oklch(85% 0.019 265)",
+          "oklch(95% 0.006 265)"
+        ]
+      },
+      "deep-altitude": {
+        "role": "neutral",
+        "displayName": "Deep Altitude",
+        "canonical": "rgba(13, 50, 140, 0.25)"
+      },
+      "glass-fill": {
+        "role": "neutral",
+        "displayName": "Glass Fill",
+        "canonical": "rgba(255, 255, 255, 0.14)"
+      },
+      "glass-edge": {
+        "role": "neutral",
+        "displayName": "Glass Edge",
+        "canonical": "rgba(255, 255, 255, 0.35)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Intro hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page headings and section subheadings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card, timeline and docs section titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and paragraphs."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase eyebrows and card meta labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-lift",
+        "value": "0 24px 48px rgba(13, 50, 140, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4)",
+        "purpose": "Every glass card."
+      },
+      {
+        "name": "button-rest",
+        "value": "0 10px 24px rgba(13, 50, 140, 0.25)",
+        "purpose": "White primary button at rest."
+      },
+      {
+        "name": "button-hover",
+        "value": "0 16px 32px rgba(13, 117, 248, 0.4)",
+        "purpose": "Primary button hover lift."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state",
+        "value": "0.25s ease",
+        "purpose": "Hover inversions on buttons, CTAs, colors."
+      },
+      {
+        "name": "page",
+        "value": "0.5s ease-in-out",
+        "purpose": "Page sheet fade and 24px rise."
+      },
+      {
+        "name": "fade-up",
+        "value": "fadeUp 1.2s ease-out (staggered 0.3–0.75s)",
+        "purpose": "Intro hero entrance."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "768px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action, e.g. Take the flight.",
+      "html": "<button class=\"ds-btn-primary\">Take the flight ✈</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:10px;padding:.85rem 1.6rem;border:none;border-radius:999px;background:#fff;color:#0d75f8;font-family:Inter,sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;box-shadow:0 10px 24px rgba(13,50,140,.25);transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease}.ds-btn-primary:hover{background:#0d75f8;color:#fff;transform:translateY(-2px);box-shadow:0 16px 32px rgba(13,117,248,.4)}.ds-btn-primary:focus-visible{outline:2px solid #fff;outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary page navigation.",
+      "html": "<button class=\"ds-btn-ghost\">View my work →</button>",
+      "css": ".ds-btn-ghost{padding:.85rem 1.6rem;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);backdrop-filter:blur(6px);color:#fff;font-family:Inter,sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .25s ease,color .25s ease}.ds-btn-ghost:hover{background:#fff;color:#0d75f8}.ds-btn-ghost:focus-visible{outline:2px solid #fff;outline-offset:3px}"
+    },
+    {
+      "name": "Tag Chip",
+      "kind": "chip",
+      "refersTo": "chip-tag",
+      "description": "Non-interactive tech tag.",
+      "html": "<span class=\"ds-chip\">ClickHouse</span>",
+      "css": ".ds-chip{display:inline-block;font-family:Inter,sans-serif;font-size:.75rem;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:.3rem .8rem;border-radius:999px}"
+    },
+    {
+      "name": "Glass Card",
+      "kind": "card",
+      "refersTo": "card-glass",
+      "description": "Default content container.",
+      "html": "<div class=\"ds-card\"><span class=\"ds-label\">For developers</span><h3 class=\"ds-title\">Setup lives in the repo.</h3><p class=\"ds-body\">Local install and architecture are in the docs folder.</p></div>",
+      "css": ".ds-card{border-radius:28px;padding:28px 28px 32px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 24px 48px rgba(13,50,140,.25),inset 0 1px 0 rgba(255,255,255,.4);color:#fff;font-family:Inter,sans-serif}.ds-label{font-size:.75rem;letter-spacing:.15rem;font-weight:600;text-transform:uppercase;color:rgba(255,255,255,.75)}.ds-title{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.6rem;margin:10px 0}.ds-body{font-size:.95rem;line-height:1.5;color:rgba(255,255,255,.88);margin:0}"
+    },
+    {
+      "name": "CTA Ticket",
+      "kind": "custom",
+      "refersTo": "cta-ticket",
+      "description": "Two-line outbound link block.",
+      "html": "<a class=\"ds-ticket\" href=\"#\"><span class=\"ds-ticket-main\">Open the source ↗</span><span class=\"ds-ticket-sub\">github.com/manaslaud/planefolio-2.0</span></a>",
+      "css": ".ds-ticket{display:flex;flex-direction:column;gap:4px;padding:14px 18px;border-radius:16px;background:#fff;text-decoration:none;font-family:Inter,sans-serif;transition:.25s ease-in-out}.ds-ticket-main{color:#0d75f8;font-weight:600;font-size:.95rem}.ds-ticket-sub{color:#5d6b8a;font-size:.78rem;transition:color .25s ease-in-out}.ds-ticket:hover{background:#0d75f8}.ds-ticket:hover .ds-ticket-main,.ds-ticket:hover .ds-ticket-sub{color:#fff}.ds-ticket:focus-visible{outline:2px solid #fff;outline-offset:3px}"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "description": "Intro nav text link with growing underline.",
+      "html": "<nav class=\"ds-nav\"><button>Work</button><button>About</button><button>Projects</button></nav>",
+      "css": ".ds-nav{display:flex;gap:24px;background:linear-gradient(180deg,#0d75f8,#5d93ec);padding:16px}.ds-nav button{background:none;border:none;padding:0;font-family:Inter,sans-serif;font-size:.82rem;color:#fff;cursor:pointer;position:relative}.ds-nav button::after{content:'';position:absolute;left:0;bottom:-4px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s ease}.ds-nav button:hover::after,.ds-nav button:focus-visible::after{transform:scaleX(1);transform-origin:left}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Boarding Pass",
+    "overview": "Every page reads like a flight ticket held up against a daylight sky: crisp uppercase labels, rounded pill chips, and solid white \"tickets\" (buttons and CTAs) set on top of a blue-to-lavender gradient. The sky is the constant backdrop, shared by the 3D flight, the intro, and every hash page, so leaving the flight for a page never feels like leaving the world.\n\nContent sits on frosted-glass cards that let the sky show through. Type is a two-voice pairing: an editorial serif for names and headlines, a quiet sans for everything you read or scan. White on blue does almost all of the work; color beyond the sky is rare and functional.",
+    "keyCharacteristics": [
+      "One sky gradient everywhere (`#0d75f8` → `#5d93ec` → `#abaadd`), aligned with the 3D scene's start colors.",
+      "White is the ink: text, outlines, and solid \"ticket\" buttons are all cloud-white.",
+      "Frosted-glass cards with large, soft corners.",
+      "Pills for every small interactive or label element.",
+      "Hover inverts: white becomes sky blue, sky becomes white."
+    ],
+    "rules": [
+      {
+        "name": "The Sky Match Rule",
+        "body": "Intro and page gradients must stay identical to the 3D scene's starting sky (`#0d75f8` → `#abaadd`). Change one, change all three.",
+        "section": "colors"
+      },
+      {
+        "name": "The White Ink Rule",
+        "body": "On the sky, text is white (full or reduced opacity). Colored text appears only on white surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ticket Label Rule",
+        "body": "Every section and card opens with a small uppercase tracked label above the serif title, like a boarding-pass field name above its value.",
+        "section": "typography"
+      },
+      {
+        "name": "The Navy Shadow Rule",
+        "body": "No neutral-black shadows. Depth is always tinted toward deep altitude navy.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep every page on the shared sky gradient (`#0d75f8` → `#5d93ec` → `#abaadd`).",
+      "**Do** open cards and sections with an uppercase tracked label (0.75rem, 600, 0.15rem) above a DM Serif title.",
+      "**Do** use pills (999px) for every button, chip, and badge, and 28px for containers.",
+      "**Do** tint shadows navy (`rgba(13, 50, 140, …)`).",
+      "**Do** invert on hover: white to sky blue and sky to white, at 0.25s ease."
+    ],
+    "donts": [
+      "**Don't** set colored text directly on the sky; text on the gradient is white.",
+      "**Don't** use bold DM Serif; the serif stays at weight 400.",
+      "**Don't** use black or gray shadows, or solid colored borders.",
+      "**Don't** add new accent colors; green is reserved for the availability status.",
+      "**Don't** ship interactive elements without a visible focus state. The current CSS defines no `:focus-visible` styles, which is a known gap and not a pattern to copy."
+    ]
+  }
+}
