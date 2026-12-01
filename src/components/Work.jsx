@@ -1,4 +1,5 @@
 import { usePlay } from "../contexts/Play";
+import { ArrowRight, ArrowUpRight } from "./Icons";
 
 // Dates follow the resume and your records. Roles that only list a start
 // month stay that way — no end date is inferred.
@@ -190,9 +191,6 @@ export const Work = () => {
   return (
     <>
       <div className="page__intro">
-        <span className="page__eyebrow">
-          Work / 01—{String(roles.length).padStart(2, "0")}
-        </span>
         <h2 className="page__heading">
           Where I've <em>built</em>
         </h2>
@@ -202,23 +200,20 @@ export const Work = () => {
       </div>
 
       <ol className="timeline">
-        {roles.map((item, i) => (
+        {roles.map((item) => (
           <li
-            className={`timeline__item glass-card${
+            className={`timeline__item${
               item.featured ? " timeline__item--featured" : ""
             }`}
             key={item.org}
           >
             <div className="timeline__side">
-              <span className="timeline__index">
-                {String(i + 1).padStart(2, "0")}
-              </span>
               <span className="timeline__period">{item.period}</span>
             </div>
 
             <div className="timeline__body">
               <div className="project-card__meta-row">
-                <span className="project-card__meta-label">{item.org}</span>
+                <h3 className="timeline__org">{item.org}</h3>
                 <span className="timeline__meta-actions">
                   {item.kind && (
                     <span className="project-card__type">{item.kind}</span>
@@ -234,7 +229,7 @@ export const Work = () => {
                       rel="noopener noreferrer"
                       aria-label={item.linkLabel || `Visit ${item.org}`}
                     >
-                      ↗
+                      <ArrowUpRight />
                     </a>
                   )}
                 </span>
@@ -250,7 +245,7 @@ export const Work = () => {
                       key={stint.role}
                     >
                       <div className="timeline__stint-head">
-                        <h3 className="timeline__stint-role">{stint.role}</h3>
+                        <h4 className="timeline__stint-role">{stint.role}</h4>
                         <p className="timeline__stint-meta">
                           <span className="timeline__kind">{stint.kind}</span>
                           <span>{stint.period}</span>
@@ -265,7 +260,7 @@ export const Work = () => {
                   ))}
                 </div>
               ) : (
-                <h3 className="project-card__title">{item.role}</h3>
+                <h4 className="timeline__stint-role">{item.role}</h4>
               )}
 
               {item.stats && (
@@ -297,9 +292,9 @@ export const Work = () => {
                         <span className="timeline__highlight-index">
                           {highlight.index}
                         </span>
-                        <h4 className="timeline__highlight-title">
+                        <h5 className="timeline__highlight-title">
                           {highlight.title}
-                        </h4>
+                        </h5>
                       </div>
                       <div className="project-card__tags">
                         {highlight.tags.map((tag) => (
@@ -349,11 +344,8 @@ export const Work = () => {
 
       <h3 className="page__subheading">What I do</h3>
       <div className="services">
-        {services.map((s, i) => (
-          <div className="services__card glass-card" key={s.title}>
-            <span className="project-card__meta-label">
-              {String(i + 1).padStart(2, "0")}
-            </span>
+        {services.map((s) => (
+          <div className="services__card" key={s.title}>
             <h4 className="services__title">{s.title}</h4>
             <p className="project-card__description">{s.text}</p>
             {s.tags && (
@@ -371,7 +363,7 @@ export const Work = () => {
 
       <div className="page__cta-row">
         <button className="explore" onClick={() => setActivePage("projects")}>
-          See all projects →
+          See all projects <ArrowRight />
         </button>
       </div>
     </>

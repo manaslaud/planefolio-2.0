@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "./Icons";
 // Project data sourced from Experience.jsx's `textSections` (titles/subtitles)
 // and the `<Image>` components (image paths + live links).
 export const projects = [
@@ -123,9 +124,6 @@ export const projects = [
 export const Projects = () => (
   <>
     <div className="page__intro">
-      <span className="page__eyebrow">
-        Projects / 01—{String(projects.length).padStart(2, "0")}
-      </span>
       <h2 className="page__heading">Selected Work</h2>
       <p className="page__tagline">Projects built with curiosity and code.</p>
     </div>
@@ -140,34 +138,14 @@ export const Projects = () => (
               alt={project.title}
               loading="lazy"
             />
-            <span className="project-card__bookmark" aria-hidden="true">
-              <svg
-                width="16"
-                height="20"
-                viewBox="0 0 16 20"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M1 1.5C1 1.22386 1.22386 1 1.5 1H14.5C14.7761 1 15 1.22386 15 1.5V18.5L8 14.5L1 18.5V1.5Z"
-                  stroke="currentColor"
-                  strokeWidth="1.4"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </span>
             <span className="project-card__badge">{project.badge}</span>
           </div>
 
           <div className="project-card__body">
             <div className="project-card__meta-row">
-              <span className="project-card__meta-label">
-                {project.index} / Featured Project
-              </span>
+              <h3 className="project-card__title">{project.title}</h3>
               <span className="project-card__type">{project.type}</span>
             </div>
-
-            <h3 className="project-card__title">{project.title}</h3>
             <p className="project-card__description">{project.description}</p>
 
             <div className="project-card__tags">
@@ -185,11 +163,9 @@ export const Projects = () => (
               rel="noopener noreferrer"
             >
               <span className="project-card__cta-main">
-                Explore this project ↗
+                Explore this project <ArrowUpRight />
               </span>
-              <span className="project-card__cta-sub">
-                Live demo · Case study · Source code
-              </span>
+              <span className="project-card__cta-sub">{project.badge}</span>
             </a>
           </div>
         </article>

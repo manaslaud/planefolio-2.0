@@ -1,5 +1,6 @@
 import { GITHUB_URL, LINKEDIN_URL } from "../constants";
 import { usePlay } from "../contexts/Play";
+import { ArrowRight, ArrowUpRight } from "./Icons";
 
 const skills = [
   {
@@ -52,14 +53,13 @@ export const About = () => {
   return (
     <>
       <div className="page__intro">
-        <span className="page__eyebrow">About</span>
         <h2 className="page__heading">
           <em>Manas</em> Laud
         </h2>
         <p className="page__tagline">Full-stack software engineer.</p>
       </div>
 
-      <section className="about glass-card">
+      <section className="about">
         <div className="about__image-wrap">
           <img
             className="about__image"
@@ -72,44 +72,52 @@ export const About = () => {
           </span>
         </div>
 
-        <div className="about__body">
-          <p className="about__lead">
-            I build backend services, data pipelines, and the apps on top of
-            them.
-          </p>
-          <p className="project-card__description">
-            I work across the stack, from APIs, databases, and infrastructure to
-            the interfaces people use, and I care most about systems that stay
-            fast and reliable as they grow. I'm currently a software engineer at
-            Luganodes.
-          </p>
-          <div className="about__actions">
-            <a
-              className="project-card__cta about__cta"
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="project-card__cta-main">Let's talk ↗</span>
-              <span className="project-card__cta-sub">LinkedIn</span>
-            </a>
-            <a
-              className="project-card__cta about__cta"
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="project-card__cta-main">GitHub ↗</span>
-              <span className="project-card__cta-sub">@manaslaud</span>
-            </a>
-          </div>
-        </div>
+        <ol className="about__body">
+          <li className="about__stop">
+            <p className="about__lead">
+              I build backend services, data pipelines, and the apps on top of
+              them.
+            </p>
+            <p className="project-card__description">
+              I work across the stack, from APIs, databases, and infrastructure
+              to the interfaces people use, and I care most about systems that
+              stay fast and reliable as they grow. I'm currently a software
+              engineer at Luganodes.
+            </p>
+          </li>
+          <li className="about__stop">
+            <div className="about__actions">
+              <a
+                className="project-card__cta about__cta"
+                href={LINKEDIN_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="project-card__cta-main">
+                  Let's talk <ArrowUpRight />
+                </span>
+                <span className="project-card__cta-sub">LinkedIn</span>
+              </a>
+              <a
+                className="project-card__cta about__cta"
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="project-card__cta-main">
+                  GitHub <ArrowUpRight />
+                </span>
+                <span className="project-card__cta-sub">@manaslaud</span>
+              </a>
+            </div>
+          </li>
+        </ol>
       </section>
 
       <h3 className="page__subheading">Toolkit</h3>
       <div className="services">
         {skills.map((s) => (
-          <div className="services__card glass-card" key={s.group}>
+          <div className="services__card" key={s.group}>
             <span className="project-card__meta-label">{s.group}</span>
             <div className="project-card__tags">
               {s.items.map((item) => (
@@ -130,7 +138,7 @@ export const About = () => {
           className="page__ghost-btn"
           onClick={() => setActivePage("work")}
         >
-          View my work →
+          View my work <ArrowRight />
         </button>
       </div>
     </>

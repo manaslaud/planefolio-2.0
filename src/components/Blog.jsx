@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { getPost, getPosts } from "../sanity";
+import { ArrowLeft, ArrowRight } from "./Icons";
 import { RichText, getHeadings, readingMinutes } from "./RichText";
 
 const scrollToSection = (id) => {
@@ -69,20 +70,22 @@ const PostView = ({ slug, onBack }) => {
   return (
     <>
       <button className="page__ghost-btn blog__back" onClick={onBack}>
-        ← All posts
+        <ArrowLeft /> All posts
       </button>
       {post === null && <Status>Loading post…</Status>}
       {post instanceof Error && <Status>Couldn't load this post.</Status>}
       {ready && (
         <div className="blog__layout">
           <Contents headings={getHeadings(post.body)} />
-          <article className="glass-card blog__post">
+          <article className="blog__post">
             <header className="blog__head">
               <p className="project-card__meta-label">
                 <time dateTime={post.publishedAt}>
                   {formatDate(post.publishedAt)}
                 </time>
-                <span aria-hidden="true"> · </span>
+                <span className="sep" aria-hidden="true">
+                  ·
+                </span>
                 {readingMinutes(post.body)} min read
               </p>
               <h2 className="blog__title">{post.title}</h2>
@@ -112,7 +115,6 @@ export const Blog = () => {
   return (
     <>
       <div className="page__intro">
-        <span className="page__eyebrow">Blog / Notes</span>
         <h2 className="page__heading">Writing</h2>
         <p className="page__tagline">Notes on systems, the web, and flight.</p>
       </div>
@@ -150,7 +152,9 @@ export const Blog = () => {
                   className="project-card__cta blog__open"
                   onClick={() => setSlug(post.slug)}
                 >
-                  <span className="project-card__cta-main">Read post →</span>
+                  <span className="project-card__cta-main">
+                    Read post <ArrowRight />
+                  </span>
                 </button>
               </div>
             </article>

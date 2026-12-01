@@ -36,6 +36,7 @@ export const Page = () => {
   return (
     <div
       className={`page ${activePage ? "page--visible" : ""}`}
+      data-line={current || undefined}
       aria-hidden={!activePage}
     >
       <header className="page__header">
@@ -45,7 +46,7 @@ export const Page = () => {
           aria-label="Back to home"
         >
           <span className="intro__brand-mark">M</span>
-          <span className="page__header-name">MANAS LAUD</span>
+          <span className="page__header-name">Manas Laud</span>
         </button>
 
         <nav className="page__tabs">
@@ -55,8 +56,13 @@ export const Page = () => {
               className={`page__tab ${
                 current === page ? "page__tab--active" : ""
               }`}
+              data-line={page}
+              aria-current={current === page ? "page" : undefined}
               onClick={() => setActivePage(page)}
             >
+              <span className="bullet" aria-hidden="true">
+                {LABELS[page][0]}
+              </span>
               {LABELS[page]}
             </button>
           ))}
@@ -67,7 +73,13 @@ export const Page = () => {
           onClick={() => setActivePage(null)}
           aria-label="Close"
         >
-          ✕
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+            <path
+              d="M1 1L13 13M13 1L1 13"
+              stroke="currentColor"
+              strokeWidth="2"
+            />
+          </svg>
         </button>
       </header>
 
@@ -80,11 +92,14 @@ export const Page = () => {
 
         <footer className="page__footer">
           <p>
-            Let's connect — GitHub:&nbsp;
+            Let's connect. GitHub:&nbsp;
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
               @manaslaud
             </a>
-            &nbsp;· LinkedIn:&nbsp;
+            <span className="sep" aria-hidden="true">
+              ·
+            </span>
+            LinkedIn:&nbsp;
             <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
               @manaslaud
             </a>

@@ -1,7 +1,7 @@
 import { useProgress } from "@react-three/drei";
-import { useEffect, useState } from "react";
 import { GITHUB_URL, LINKEDIN_URL } from "../constants";
 import { usePlay } from "../contexts/Play";
+import { ArrowUpRight } from "./Icons";
 
 const STACK = [
   "TypeScript",
@@ -12,20 +12,26 @@ const STACK = [
   "K8S",
 ];
 
-const ArrowUpRight = () => (
+const STOPS = [
+  { id: "work", name: "Work", sub: "Roles and impact" },
+  { id: "about", name: "About", sub: "Bio and toolkit" },
+  { id: "projects", name: "Projects", sub: "Selected builds" },
+  { id: "blog", name: "Blog", sub: "Notes" },
+];
+
+const ArrowDown = () => (
   <svg
-    width="12"
-    height="12"
-    viewBox="0 0 14 14"
+    width="16"
+    height="16"
+    viewBox="0 0 16 16"
     fill="none"
     aria-hidden="true"
   >
     <path
-      d="M3 11L11 3M11 3H4.5M11 3V9.5"
+      d="M8 2V14M8 14L3 9M8 14L13 9"
       stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+      strokeWidth="2"
+      strokeLinecap="square"
     />
   </svg>
 );
@@ -33,22 +39,11 @@ const ArrowUpRight = () => (
 export const Overlay = () => {
   const { progress } = useProgress();
   const { play, end, setPlay, setEnd, hasScroll, setActivePage } = usePlay();
-  const [menuOpen, setMenuOpen] = useState(false);
   const loaded = progress === 100;
 
-  useEffect(() => {
-    if (play) setMenuOpen(false);
-  }, [play]);
-
   const skipToEnd = () => {
-    setMenuOpen(false);
     setPlay(true);
     setEnd(true);
-  };
-
-  const goToPage = (page) => {
-    setMenuOpen(false);
-    setActivePage(page);
   };
 
   return (
@@ -62,71 +57,25 @@ export const Overlay = () => {
       {/* START SCREEN */}
       {loaded && (
         <section className={`intro ${play ? "intro--disappear" : ""}`}>
-          <div className="intro__cloud intro__cloud--a" />
-          <div className="intro__cloud intro__cloud--b" />
-          <div className="intro__cloud intro__cloud--c" />
-          <div className="intro__cloud intro__cloud--d" />
-
           <nav className="intro__nav">
             <div className="intro__brand">
               <span className="intro__brand-mark">M</span>
-              <span className="intro__brand-name">MANAS LAUD</span>
+              <span className="intro__brand-name">Manas Laud</span>
             </div>
             <div className="intro__links">
-              <button onClick={() => setActivePage("work")}>Work</button>
-              <button onClick={() => setActivePage("about")}>About</button>
-              <button onClick={() => setActivePage("projects")}>
-                Projects
-              </button>
-              <button onClick={() => setActivePage("blog")}>Blog</button>
               <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
                 Contact
               </a>
               <button className="intro__links-skip" onClick={skipToEnd}>
-                Skip to end →
+                Skip to end
               </button>
             </div>
-            <button
-              className={`intro__menu-toggle ${
-                menuOpen ? "intro__menu-toggle--open" : ""
-              }`}
-              onClick={() => setMenuOpen((open) => !open)}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-              aria-controls="intro-mobile-menu"
-            >
-              <span />
-              <span />
-              <span />
-            </button>
           </nav>
 
-          <div
-            id="intro-mobile-menu"
-            className={`intro__menu ${menuOpen ? "intro__menu--open" : ""}`}
-          >
-            <button onClick={() => goToPage("work")}>Work</button>
-            <button onClick={() => goToPage("about")}>About</button>
-            <button onClick={() => goToPage("projects")}>Projects</button>
-            <button onClick={() => goToPage("blog")}>Blog</button>
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-              Contact
-            </a>
-            <button className="intro__links-skip" onClick={skipToEnd}>
-              Skip to end →
-            </button>
-          </div>
-
           <div className="intro__hero">
-            <span className="intro__badge">
-              <span className="intro__badge-dot" />
-              Available for projects
-            </span>
-
             <h1 className="intro__title">
-              Full-stack systems,
-              <br />
-              built to <em>last</em>.
+              Hi, I'm Manas <br />
+              <em>Laud</em>.
             </h1>
 
             <p className="intro__subtitle">
@@ -135,30 +84,65 @@ export const Overlay = () => {
             </p>
 
             <button className="explore" onClick={() => setPlay(true)}>
-              Start the journey
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 16 16"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M8 3V13M8 13L4 9M8 13L12 9"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <span className="explore__main">Start the journey</span>
+              <span className="explore__note">Scroll to fly</span>
+              <ArrowDown />
             </button>
 
-            <ul className="intro__stack">
+            <span className="intro__badge">
+              <span className="intro__badge-dot" />
+              Available for projects
+            </span>
+
+            <ul className="intro__stack" aria-label="Stack">
               {STACK.map((item) => (
                 <li key={item}>{item}</li>
               ))}
             </ul>
           </div>
+
+          <nav className="route" aria-label="Pages">
+            <div className="route__terminus">
+              <span className="route__dot route__dot--terminus" />
+              <span className="route__name">Takeoff</span>
+              <span className="route__sub">You are here</span>
+            </div>
+            <svg
+              className="route__jog"
+              viewBox="0 0 64 64"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              {/* one path with mitred bends; the stubs overlap the straight runs */}
+              <path d="M-24 64H0L64 0H88" />
+            </svg>
+            <ol className="route__stops">
+              {STOPS.map((stop, i) => (
+                <li key={stop.id} style={{ "--i": i }}>
+                  <button
+                    className="route__stop"
+                    onClick={() => setActivePage(stop.id)}
+                  >
+                    <span className="route__dot" />
+                    <span className="route__name">{stop.name}</span>
+                    <span className="route__sub">{stop.sub}</span>
+                  </button>
+                </li>
+              ))}
+              <li style={{ "--i": STOPS.length }}>
+                <a
+                  className="route__stop"
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="route__dot route__dot--terminus" />
+                  <span className="route__name">Contact</span>
+                  <span className="route__sub">LinkedIn</span>
+                </a>
+              </li>
+            </ol>
+          </nav>
         </section>
       )}
 
@@ -167,7 +151,7 @@ export const Overlay = () => {
         className={`flight-skip ${play && !end ? "flight-skip--visible" : ""}`}
         onClick={skipToEnd}
       >
-        Skip to end →
+        Skip to end
       </button>
 
       <p
@@ -230,7 +214,7 @@ export const Overlay = () => {
               Blog <ArrowUpRight />
             </button>
             <button onClick={() => window.location.reload()}>
-              Back to takeoff ↑
+              Back to takeoff
             </button>
           </div>
         </div>
