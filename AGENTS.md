@@ -16,6 +16,7 @@ Both `package-lock.json` and `yarn.lock` exist — do not mix managers in one se
 src/main.jsx                 PlayProvider, CSS
 src/App.jsx                  Canvas + Overlay + Page
 src/constants.js             GitHub / LinkedIn only
+src/sanity.js                Sanity client + blog GROQ queries (project aq1u7dti / production)
 src/contexts/Play.jsx        play / end / hasScroll / activePage + hash
 src/components/Experience.jsx  path, camera, plane, text, billboards
 src/components/Overlay.jsx   intro, HUD, outro
@@ -23,6 +24,7 @@ src/components/Page.jsx      full-screen shell
 src/index.css                page chrome
 src/screens.css              intro / outro / flight HUD
 public/                      models, fonts, images
+studio/                      Sanity Studio (separate npm project; post schema)
 docs/                        human-facing architecture / setup / customization
 ```
 
@@ -44,5 +46,5 @@ docs/                        human-facing architecture / setup / customization
 - Do not treat `sim_tmp.cjs` as app code (offline curve/speed experiment).
 - Do not add `@react-three/postprocessing` usage without intent — it is already an unused dependency.
 - Do not re-enable `OrbitControls` in Experience unless debugging.
-- Do not introduce a CMS, router library, or env-based config unless asked.
+- Sanity is the CMS for blog posts only. Do not move other content into it, or add a router library or env-based config, unless asked.
 - Do not dump unrelated edits into one commit; use conventional messages (`feat`, `fix`, `chore`, `docs`, `refactor`).

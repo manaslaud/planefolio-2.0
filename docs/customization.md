@@ -1,6 +1,6 @@
 # Customization
 
-Where to change copy, pages, in-flight stops, and the plane path. There is no CMS — edit the source files below.
+Where to change copy, pages, in-flight stops, and the plane path. Blog posts come from Sanity (edit them in the studio under `studio/`, `npm run dev` there). Everything else has no CMS — edit the source files below.
 
 ## URLs and intro
 

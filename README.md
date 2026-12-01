@@ -1,6 +1,6 @@
 # Planefolio
 
-Manas Laud’s personal portfolio as a scroll-driven 3D flight. Start on the runway, scroll to fly a plane along a Catmull–Rom path, and land on an end card. Work, About, Projects, and Docs live in full-screen HTML pages on top of the canvas (`#work`, `#about`, `#projects`, `#docs`).
+Manas Laud’s personal portfolio as a scroll-driven 3D flight. Start on the runway, scroll to fly a plane along a Catmull–Rom path, and land on an end card. Work, About, Projects, Blog, and Docs live in full-screen HTML pages on top of the canvas (`#work`, `#about`, `#projects`, `#blog`, `#docs`).
 
 The npm package name is still `r3f-loading-animations` from the original React Three Fiber starting point. The site title is **Manas' Planefolio**.
 
@@ -9,7 +9,8 @@ The npm package name is still `r3f-loading-animations` from the original React T
 - Scroll-to-fly camera and airplane along a spline in [`src/components/Experience.jsx`](src/components/Experience.jsx)
 - In-world titles, billboard images, clouds, and a GSAP sky color timeline
 - Intro, in-flight HUD, and outro overlay in [`src/components/Overlay.jsx`](src/components/Overlay.jsx)
-- Hash-routed pages for Work, About, Projects, and Docs
+- Hash-routed pages for Work, About, Projects, Blog, and Docs
+- Blog posts from Sanity (project `aq1u7dti`, dataset `production`); the studio lives in `studio/`
 - No environment variables
 
 ## Prerequisites
