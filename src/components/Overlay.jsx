@@ -3,7 +3,14 @@ import { useEffect, useState } from "react";
 import { GITHUB_URL, LINKEDIN_URL } from "../constants";
 import { usePlay } from "../contexts/Play";
 
-const STACK = ["Next.js", "Typescript", "K8S", "Docker", "Web3"];
+const STACK = [
+  "TypeScript",
+  "Node.js",
+  "PostgreSQL",
+  "ClickHouse",
+  "Next.js",
+  "K8S",
+];
 
 const ArrowUpRight = () => (
   <svg
@@ -117,15 +124,14 @@ export const Overlay = () => {
             </span>
 
             <h1 className="intro__title">
-              Building immersive
+              Full-stack systems,
               <br />
-              <em>experiences</em> for the web.
+              built to <em>last</em>.
             </h1>
 
             <p className="intro__subtitle">
-              Software engineer passionate about building reliable, scalable
-              systems at the intersection of blockchain infrastructure, backend
-              engineering, and full-stack development.
+              Software engineer building backend services, data pipelines, and
+              the apps on top of them.
             </p>
 
             <button className="explore" onClick={() => setPlay(true)}>

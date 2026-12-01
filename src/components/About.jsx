@@ -3,17 +3,6 @@ import { usePlay } from "../contexts/Play";
 
 const skills = [
   {
-    group: "Blockchain & Web3",
-    items: [
-      "Ethereum",
-      "EVM",
-      "Solidity",
-      "Hardhat",
-      "IPFS",
-      "Blockchain Indexing",
-    ],
-  },
-  {
     group: "Backend & Data Engineering",
     items: [
       "TypeScript",
@@ -39,6 +28,17 @@ const skills = [
     group: "Infrastructure & DevOps",
     items: ["Docker", "Kubernetes", "AWS", "Vercel", "Git", "CI/CD"],
   },
+  {
+    group: "Blockchain & Web3",
+    items: [
+      "Ethereum",
+      "EVM",
+      "Solidity",
+      "Hardhat",
+      "IPFS",
+      "Blockchain Indexing",
+    ],
+  },
 ];
 
 export const About = () => {
@@ -52,13 +52,11 @@ export const About = () => {
   return (
     <>
       <div className="page__intro">
-        <span className="page__eyebrow">About / Me</span>
+        <span className="page__eyebrow">About</span>
         <h2 className="page__heading">
-          Hello there, I'm <em>Manas</em>.
+          <em>Manas</em> Laud
         </h2>
-        <p className="page__tagline">
-          Software engineer building reliable, scalable systems.
-        </p>
+        <p className="page__tagline">Full-stack software engineer.</p>
       </div>
 
       <section className="about glass-card">
@@ -76,30 +74,14 @@ export const About = () => {
 
         <div className="about__body">
           <p className="about__lead">
-            I'm a software engineer passionate about building reliable, scalable
-            systems at the intersection of blockchain infrastructure, backend
-            engineering, and full-stack development.
+            I build backend services, data pipelines, and the apps on top of
+            them.
           </p>
           <p className="project-card__description">
-            At Luganodes, I work on production staking systems, large-scale data
-            pipelines, and Web3 applications — optimizing RPC usage, migrating
-            billions of records to ClickHouse, and solving complex reliability
-            challenges across blockchain ecosystems.
+            At Luganodes I work on production staking systems and large-scale
+            data pipelines: optimizing RPC usage, migrating billions of records
+            to ClickHouse, and keeping indexers reliable.
           </p>
-          <p className="project-card__description">
-            I enjoy digging into problems that span the entire stack, from
-            low-level data processing and distributed systems to user-facing
-            applications and cloud infrastructure. Whether it's recovering a
-            broken indexer, engineering secure enterprise integrations, or
-            taking a platform from development to production, I focus on
-            building systems that are efficient, resilient, and built to scale.
-          </p>
-          <p className="project-card__description">
-            Outside of work, I enjoy exploring new technologies, building
-            independent projects, and understanding how systems work under the
-            hood.
-          </p>
-
           <div className="about__actions">
             <a
               className="project-card__cta about__cta"

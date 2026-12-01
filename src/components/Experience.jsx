@@ -114,7 +114,7 @@ export const Experience = () => {
           curvePoints[2].z
         ),
         title: "About me",
-        subtitle: `Hello there! I'm Manas, a software engineer building reliable, scalable systems across blockchain infrastructure, backend engineering, and full-stack — from staking pipelines at Luganodes to production Web3 apps.`,
+        subtitle: `I'm Manas, a full-stack software engineer building backend services, data pipelines, and the apps on top of them.`,
       },
       {
         cameraRailDist: -1,
