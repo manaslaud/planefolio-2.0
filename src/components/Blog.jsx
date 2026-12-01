@@ -1,6 +1,7 @@
-import { PortableText } from "@portabletext/react";
 import { useEffect, useState } from "react";
 import { getPost, getPosts } from "../sanity";
+import { scrollToSection } from "./Docs";
+import { RichText, getHeadings, readingMinutes } from "./RichText";
 
 const formatDate = (iso) =>
   new Date(iso).toLocaleDateString("en-GB", {
@@ -8,20 +9,6 @@ const formatDate = (iso) =>
     month: "short",
     year: "numeric",
   });
-
-const components = {
-  types: {
-    image: ({ value }) =>
-      value.url ? (
-        <img
-          className="blog__inline-image"
-          src={value.url}
-          alt={value.alt || ""}
-          loading="lazy"
-        />
-      ) : null,
-  },
-};
 
 // Loads once; `null` = loading, Error = failed, otherwise the data.
 const useFetch = (fn, key) => {
@@ -43,8 +30,25 @@ const Status = ({ children }) => (
   <p className="page__tagline blog__status">{children}</p>
 );
 
+const Contents = ({ headings }) =>
+  headings.length > 1 && (
+    <nav className="blog__toc" aria-label="Contents">
+      <p className="project-card__meta-label">Contents</p>
+      <ol>
+        {headings.map((h) => (
+          <li key={h.id} className={`blog__toc-${h.level}`}>
+            <button type="button" onClick={() => scrollToSection(h.id)}>
+              {h.text}
+            </button>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+
 const PostView = ({ slug, onBack }) => {
   const post = useFetch(() => getPost(slug), slug);
+  const ready = post && !(post instanceof Error);
 
   return (
     <>
@@ -53,23 +57,31 @@ const PostView = ({ slug, onBack }) => {
       </button>
       {post === null && <Status>Loading post…</Status>}
       {post instanceof Error && <Status>Couldn't load this post.</Status>}
-      {post && !(post instanceof Error) && (
-        <article className="docs__section glass-card blog__post">
-          <span className="project-card__meta-label">
-            {formatDate(post.publishedAt)}
-          </span>
-          <h2 className="docs__title">{post.title}</h2>
-          {post.image && (
-            <img
-              className="blog__inline-image"
-              src={post.image}
-              alt={post.imageAlt || ""}
-            />
-          )}
-          <div className="blog__body">
-            <PortableText value={post.body || []} components={components} />
-          </div>
-        </article>
+      {ready && (
+        <div className="blog__layout">
+          <Contents headings={getHeadings(post.body)} />
+          <article className="glass-card blog__post">
+            <header className="blog__head">
+              <p className="project-card__meta-label">
+                <time dateTime={post.publishedAt}>
+                  {formatDate(post.publishedAt)}
+                </time>
+                <span aria-hidden="true"> · </span>
+                {readingMinutes(post.body)} min read
+              </p>
+              <h2 className="blog__title">{post.title}</h2>
+              {post.excerpt && <p className="blog__dek">{post.excerpt}</p>}
+            </header>
+            {post.image && (
+              <img
+                className="rt-media blog__cover"
+                src={post.image}
+                alt={post.imageAlt || ""}
+              />
+            )}
+            <RichText value={post.body} />
+          </article>
+        </div>
       )}
     </>
   );
@@ -97,7 +109,7 @@ export const Blog = () => {
         <Status>No posts yet.</Status>
       )}
       {Array.isArray(posts) && posts.length > 0 && (
-        <div className="projects__grid">
+        <div className="blog__list">
           {posts.map((post) => (
             <article className="project-card" key={post._id}>
               {post.image && (
