@@ -11,3 +11,5 @@ yarn.lock
 *.woff2
 *.ttf
 *.ico
+studio/.sanity
+.impeccable/hook.cache.json
