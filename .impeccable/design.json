@@ -1,17 +1,17 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-01T13:52:32.100757+00:00",
+  "generatedAt": "2026-12-01T19:00:00Z",
   "title": "Design System: Manas' Planefolio",
   "extensions": {
     "colorMeta": {
-      "sky-blue": {
+      "line-blue": {
         "role": "primary",
-        "displayName": "Sky Blue",
+        "displayName": "Line Blue",
         "canonical": "#0d75f8",
         "tonalRamp": [
-          "oklch(15% 0.075 258)",
-          "oklch(25% 0.125 258)",
-          "oklch(38% 0.19 258)",
+          "oklch(15% 0.07 258)",
+          "oklch(25% 0.12 258)",
+          "oklch(38% 0.18 258)",
           "oklch(50% 0.2 258)",
           "oklch(62% 0.19 258)",
           "oklch(74% 0.13 258)",
@@ -19,244 +19,363 @@
           "oklch(95% 0.025 258)"
         ]
       },
-      "mid-sky": {
-        "role": "secondary",
-        "displayName": "Mid Sky",
-        "canonical": "#5d93ec",
+      "blue-ink": {
+        "role": "primary",
+        "displayName": "Blue Ink",
+        "canonical": "#0a58c2",
         "tonalRamp": [
-          "oklch(15% 0.053 262)",
-          "oklch(25% 0.088 262)",
-          "oklch(38% 0.133 262)",
-          "oklch(50% 0.14 262)",
-          "oklch(62% 0.133 262)",
-          "oklch(74% 0.091 262)",
-          "oklch(85% 0.053 262)",
-          "oklch(95% 0.018 262)"
+          "oklch(15% 0.07 258)",
+          "oklch(25% 0.12 258)",
+          "oklch(38% 0.18 258)",
+          "oklch(50% 0.2 258)",
+          "oklch(62% 0.19 258)",
+          "oklch(74% 0.13 258)",
+          "oklch(85% 0.075 258)",
+          "oklch(95% 0.025 258)"
         ]
       },
-      "dusk-lavender": {
+      "line-red": {
         "role": "secondary",
-        "displayName": "Dusk Lavender",
-        "canonical": "#abaadd",
+        "displayName": "Line Red",
+        "canonical": "#e4002b",
         "tonalRamp": [
-          "oklch(15% 0.03 285)",
-          "oklch(25% 0.05 285)",
-          "oklch(38% 0.076 285)",
-          "oklch(50% 0.08 285)",
-          "oklch(62% 0.076 285)",
-          "oklch(74% 0.052 285)",
-          "oklch(85% 0.03 285)",
-          "oklch(95% 0.01 285)"
+          "oklch(15% 0.07 25)",
+          "oklch(25% 0.12 25)",
+          "oklch(38% 0.19 25)",
+          "oklch(50% 0.22 25)",
+          "oklch(62% 0.2 25)",
+          "oklch(74% 0.13 25)",
+          "oklch(85% 0.07 25)",
+          "oklch(95% 0.02 25)"
         ]
       },
-      "signal-green": {
+      "signal-amber": {
         "role": "tertiary",
-        "displayName": "Signal Green",
-        "canonical": "#22c55e",
+        "displayName": "Signal Amber",
+        "canonical": "#ffc72c",
         "tonalRamp": [
-          "oklch(15% 0.068 150)",
-          "oklch(25% 0.112 150)",
-          "oklch(38% 0.171 150)",
-          "oklch(50% 0.18 150)",
-          "oklch(62% 0.171 150)",
-          "oklch(74% 0.117 150)",
-          "oklch(85% 0.068 150)",
-          "oklch(95% 0.022 150)"
+          "oklch(15% 0.04 85)",
+          "oklch(25% 0.07 85)",
+          "oklch(38% 0.11 85)",
+          "oklch(50% 0.14 85)",
+          "oklch(62% 0.16 85)",
+          "oklch(74% 0.16 85)",
+          "oklch(85% 0.15 85)",
+          "oklch(95% 0.05 85)"
         ]
       },
-      "cloud-white": {
+      "paper": {
         "role": "neutral",
-        "displayName": "Cloud White",
-        "canonical": "#ffffff"
-      },
-      "slate-ink": {
-        "role": "neutral",
-        "displayName": "Slate Ink",
-        "canonical": "#5d6b8a",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
         "tonalRamp": [
-          "oklch(15% 0.019 265)",
-          "oklch(25% 0.031 265)",
-          "oklch(38% 0.048 265)",
-          "oklch(50% 0.05 265)",
-          "oklch(62% 0.048 265)",
-          "oklch(74% 0.033 265)",
-          "oklch(85% 0.019 265)",
-          "oklch(95% 0.006 265)"
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
         ]
       },
-      "deep-altitude": {
+      "ink": {
         "role": "neutral",
-        "displayName": "Deep Altitude",
-        "canonical": "rgba(13, 50, 140, 0.25)"
+        "displayName": "Ink",
+        "canonical": "#111111",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
       },
-      "glass-fill": {
+      "ink-2": {
         "role": "neutral",
-        "displayName": "Glass Fill",
-        "canonical": "rgba(255, 255, 255, 0.14)"
+        "displayName": "Ink 2",
+        "canonical": "#474747",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
       },
-      "glass-edge": {
+      "rule": {
         "role": "neutral",
-        "displayName": "Glass Edge",
-        "canonical": "rgba(255, 255, 255, 0.35)"
+        "displayName": "Rule",
+        "canonical": "#d9d9d9",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "wash-blue": {
+        "role": "neutral",
+        "displayName": "Wash Blue",
+        "canonical": "#eef5ff",
+        "tonalRamp": [
+          "oklch(15% 0.03 258)",
+          "oklch(25% 0.05 258)",
+          "oklch(38% 0.07 258)",
+          "oklch(50% 0.08 258)",
+          "oklch(62% 0.07 258)",
+          "oklch(74% 0.05 258)",
+          "oklch(85% 0.03 258)",
+          "oklch(97% 0.015 258)"
+        ]
+      },
+      "wash-grey": {
+        "role": "neutral",
+        "displayName": "Wash Grey",
+        "canonical": "#f0f0f0",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(25% 0 0)",
+          "oklch(38% 0 0)",
+          "oklch(50% 0 0)",
+          "oklch(62% 0 0)",
+          "oklch(74% 0 0)",
+          "oklch(85% 0 0)",
+          "oklch(95% 0 0)"
+        ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Intro hero headline only."
+        "purpose": "Start-screen headline only."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Page headings and section subheadings."
+        "purpose": "Station sign at the top of each page, beside the 72px line roundel."
+      },
+      "subheading": {
+        "displayName": "Subheading",
+        "purpose": "Page sections, under a 4px ink rule."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Card, timeline and docs section titles."
+        "purpose": "A station's name: employer, project, post."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Descriptions and paragraphs."
+        "purpose": "Descriptions and points in Ink 2, max 68ch."
+      },
+      "body-long": {
+        "displayName": "Body Long",
+        "purpose": "Blog post rich text in Ink, max 68ch."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Uppercase eyebrows and card meta labels."
+        "purpose": "Uppercase type chips only."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code blocks, code labels, inline code."
       }
     },
     "shadows": [
       {
-        "name": "glass-lift",
-        "value": "0 24px 48px rgba(13, 50, 140, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.4)",
-        "purpose": "Every glass card."
+        "name": "paper-halo",
+        "value": "0 0 0 2px #ffffff",
+        "purpose": "Separates a line bullet from the ink band or tab behind it."
       },
       {
-        "name": "button-rest",
-        "value": "0 10px 24px rgba(13, 50, 140, 0.25)",
-        "purpose": "White primary button at rest."
+        "name": "ink-ring",
+        "value": "0 0 0 2px #111111",
+        "purpose": "Outlines amber marks (train, available dot at 3px) on any field."
       },
       {
-        "name": "button-hover",
-        "value": "0 16px 32px rgba(13, 117, 248, 0.4)",
-        "purpose": "Primary button hover lift."
+        "name": "sky-lift",
+        "value": "0 20px 48px rgba(17, 17, 17, 0.16)",
+        "purpose": "Arrival card only, the one paper surface floating over the 3D sky."
       }
     ],
     "motion": [
       {
-        "name": "state",
-        "value": "0.25s ease",
-        "purpose": "Hover inversions on buttons, CTAs, colors."
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every transition and the load-moment train."
       },
       {
-        "name": "page",
-        "value": "0.5s ease-in-out",
-        "purpose": "Page sheet fade and 24px rise."
+        "name": "hover",
+        "value": "0.2s",
+        "purpose": "Fill and colour changes on buttons, tabs, links, dots."
       },
       {
-        "name": "fade-up",
-        "value": "fadeUp 1.2s ease-out (staggered 0.3–0.75s)",
-        "purpose": "Intro hero entrance."
+        "name": "page-fade",
+        "value": "0.35s",
+        "purpose": "Page shell opacity in/out; content fades in over 0.4s."
+      },
+      {
+        "name": "image-zoom",
+        "value": "0.6s",
+        "purpose": "Station image scales to 1.03 on hover."
+      },
+      {
+        "name": "train",
+        "value": "1.6s, 0.4s delay, once",
+        "purpose": "Amber train runs the route line on load, then fades at the Contact terminus."
       }
     ],
     "breakpoints": [
       {
         "name": "mobile",
         "value": "768px"
+      },
+      {
+        "name": "route-compact",
+        "value": "900px"
+      },
+      {
+        "name": "tablet",
+        "value": "1024px"
+      },
+      {
+        "name": "blog-wide",
+        "value": "1240px"
       }
     ]
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Departure Board",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Main action, e.g. Take the flight.",
-      "html": "<button class=\"ds-btn-primary\">Take the flight ✈</button>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:10px;padding:.85rem 1.6rem;border:none;border-radius:999px;background:#fff;color:#0d75f8;font-family:Inter,sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;box-shadow:0 10px 24px rgba(13,50,140,.25);transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease}.ds-btn-primary:hover{background:#0d75f8;color:#fff;transform:translateY(-2px);box-shadow:0 16px 32px rgba(13,117,248,.4)}.ds-btn-primary:focus-visible{outline:2px solid #fff;outline-offset:3px}"
+      "refersTo": "departure-board",
+      "description": "The primary action everywhere: ink board, amber label, paper note line, authored arrow.",
+      "html": "<button class=\"ds-explore\"><span class=\"ds-explore__main\">Start the journey</span><span class=\"ds-explore__note\">Scroll to fly</span><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" aria-hidden=\"true\"><path d=\"M7 1V12M7 12L2.5 7.5M7 12L11.5 7.5\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></button>",
+      "css": ".ds-explore { display: inline-grid; grid-template-columns: auto auto; grid-template-areas: 'main icon' 'note icon'; align-items: center; column-gap: 28px; padding: 14px 20px 14px 22px; border: none; border-radius: 4px; background: #111111; color: #ffc72c; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; text-align: left; cursor: pointer; transition: background 0.2s cubic-bezier(0.16,1,0.3,1), color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-explore__main { grid-area: main; font-size: 1.15rem; font-weight: 800; letter-spacing: 0.01em; } .ds-explore__note { grid-area: note; font-size: 0.8rem; font-weight: 600; color: #ffffff; } .ds-explore svg { grid-area: icon; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1); } .ds-explore:hover { background: #0a58c2; color: #ffffff; } .ds-explore:hover svg { transform: translateY(3px); } .ds-explore:focus-visible { outline: 3px solid #0d75f8; outline-offset: 3px; }"
     },
     {
       "name": "Ghost Button",
       "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "Secondary page navigation.",
-      "html": "<button class=\"ds-btn-ghost\">View my work →</button>",
-      "css": ".ds-btn-ghost{padding:.85rem 1.6rem;border-radius:999px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.12);backdrop-filter:blur(6px);color:#fff;font-family:Inter,sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .25s ease,color .25s ease}.ds-btn-ghost:hover{background:#fff;color:#0d75f8}.ds-btn-ghost:focus-visible{outline:2px solid #fff;outline-offset:3px}"
+      "refersTo": "ghost-button",
+      "description": "Secondary action on paper: 2px ink border, inverts on hover.",
+      "html": "<button class=\"ds-ghost\">All projects <svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" aria-hidden=\"true\"><path d=\"M1 7H12M12 7L7.5 2.5M12 7L7.5 11.5\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></button>",
+      "css": ".ds-ghost { display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px; border: 2px solid #111111; border-radius: 4px; background: #ffffff; color: #111111; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; font-size: 0.95rem; font-weight: 700; cursor: pointer; transition: background 0.2s cubic-bezier(0.16,1,0.3,1), color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-ghost:hover { background: #111111; color: #ffffff; } .ds-ghost:focus-visible { outline: 3px solid #0d75f8; outline-offset: 3px; }"
     },
     {
-      "name": "Tag Chip",
-      "kind": "chip",
-      "refersTo": "chip-tag",
-      "description": "Non-interactive tech tag.",
-      "html": "<span class=\"ds-chip\">ClickHouse</span>",
-      "css": ".ds-chip{display:inline-block;font-family:Inter,sans-serif;font-size:.75rem;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);padding:.3rem .8rem;border-radius:999px}"
-    },
-    {
-      "name": "Glass Card",
-      "kind": "card",
-      "refersTo": "card-glass",
-      "description": "Default content container.",
-      "html": "<div class=\"ds-card\"><span class=\"ds-label\">For developers</span><h3 class=\"ds-title\">Setup lives in the repo.</h3><p class=\"ds-body\">Local install and architecture are in the docs folder.</p></div>",
-      "css": ".ds-card{border-radius:28px;padding:28px 28px 32px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(18px) saturate(140%);box-shadow:0 24px 48px rgba(13,50,140,.25),inset 0 1px 0 rgba(255,255,255,.4);color:#fff;font-family:Inter,sans-serif}.ds-label{font-size:.75rem;letter-spacing:.15rem;font-weight:600;text-transform:uppercase;color:rgba(255,255,255,.75)}.ds-title{font-family:'DM Serif Display',serif;font-weight:400;font-size:1.6rem;margin:10px 0}.ds-body{font-size:.95rem;line-height:1.5;color:rgba(255,255,255,.88);margin:0}"
-    },
-    {
-      "name": "CTA Ticket",
-      "kind": "custom",
-      "refersTo": "cta-ticket",
-      "description": "Two-line outbound link block.",
-      "html": "<a class=\"ds-ticket\" href=\"#\"><span class=\"ds-ticket-main\">Open the source ↗</span><span class=\"ds-ticket-sub\">github.com/manaslaud/planefolio-2.0</span></a>",
-      "css": ".ds-ticket{display:flex;flex-direction:column;gap:4px;padding:14px 18px;border-radius:16px;background:#fff;text-decoration:none;font-family:Inter,sans-serif;transition:.25s ease-in-out}.ds-ticket-main{color:#0d75f8;font-weight:600;font-size:.95rem}.ds-ticket-sub{color:#5d6b8a;font-size:.78rem;transition:color .25s ease-in-out}.ds-ticket:hover{background:#0d75f8}.ds-ticket:hover .ds-ticket-main,.ds-ticket:hover .ds-ticket-sub{color:#fff}.ds-ticket:focus-visible{outline:2px solid #fff;outline-offset:3px}"
-    },
-    {
-      "name": "Nav Link",
+      "name": "Signage Band",
       "kind": "nav",
-      "description": "Intro nav text link with growing underline.",
-      "html": "<nav class=\"ds-nav\"><button>Work</button><button>About</button><button>Projects</button></nav>",
-      "css": ".ds-nav{display:flex;gap:24px;background:linear-gradient(180deg,#0d75f8,#5d93ec);padding:16px}.ds-nav button{background:none;border:none;padding:0;font-family:Inter,sans-serif;font-size:.82rem;color:#fff;cursor:pointer;position:relative}.ds-nav button::after{content:'';position:absolute;left:0;bottom:-4px;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .3s ease}.ds-nav button:hover::after,.ds-nav button:focus-visible::after{transform:scaleX(1);transform-origin:left}"
+      "refersTo": "signage-band",
+      "description": "Ink header with M roundel, line tabs (bullet + name, active inverts to paper) and a close square.",
+      "html": "<header class=\"ds-band\"><span class=\"ds-mark\">M</span><nav class=\"ds-tabs\"><button class=\"ds-tab ds-tab--active\" style=\"--line:#0a58c2;--on-line:#fff\"><span class=\"ds-bullet\">W</span>Work</button><button class=\"ds-tab\" style=\"--line:#ffc72c;--on-line:#111\"><span class=\"ds-bullet\">A</span>About</button><button class=\"ds-tab\" style=\"--line:#e4002b;--on-line:#fff\"><span class=\"ds-bullet\">P</span>Projects</button><button class=\"ds-tab\" style=\"--line:#111;--on-line:#fff\"><span class=\"ds-bullet\">B</span>Blog</button></nav><button class=\"ds-close\" aria-label=\"Close\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" aria-hidden=\"true\"><path d=\"M1 1L13 13M13 1L1 13\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></button></header>",
+      "css": ".ds-band { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 24px; background: #111111; color: #ffffff; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; } .ds-mark { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; padding-top: 2px; box-sizing: border-box; background: #0a58c2; color: #fff; font-weight: 800; } .ds-tabs { display: flex; gap: 4px; } .ds-tab { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border: none; border-radius: 999px; background: transparent; color: #ffffff; font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: background 0.2s cubic-bezier(0.16,1,0.3,1), color 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-tab:hover { background: #2b2b2b; } .ds-tab--active, .ds-tab--active:hover { background: #ffffff; color: #111111; font-weight: 800; } .ds-tab:focus-visible, .ds-close:focus-visible { outline: 3px solid #0d75f8; outline-offset: 3px; } .ds-bullet { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; padding-top: 2px; box-sizing: border-box; background: var(--line); color: var(--on-line); box-shadow: 0 0 0 2px #ffffff; font-size: 0.78rem; font-weight: 800; line-height: 1; } .ds-close { width: 40px; height: 40px; display: grid; place-items: center; border: 2px solid #ffffff; border-radius: 4px; background: transparent; color: #ffffff; cursor: pointer; transition: background 0.2s, color 0.2s; } .ds-close:hover { background: #ffffff; color: #111111; }"
+    },
+    {
+      "name": "Station Rail",
+      "kind": "custom",
+      "refersTo": "station-dot",
+      "description": "Every list: a 12px rail in the line colour, 30px ink-ringed stations, the current item as an interchange pill.",
+      "html": "<ol class=\"ds-rail\" style=\"--line:#0d75f8\"><li class=\"ds-station ds-station--interchange\"><span class=\"ds-chip\">Current</span><h3 class=\"ds-station__title\">Current employer</h3><p class=\"ds-station__desc\">Backend services and data pipelines.</p></li><li class=\"ds-station\"><h3 class=\"ds-station__title\">Previous role</h3><p class=\"ds-station__desc\">Full-stack product work.</p></li></ol>",
+      "css": ".ds-rail { position: relative; list-style: none; margin: 0; padding: 0 0 0 72px; display: flex; flex-direction: column; gap: 64px; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; color: #111111; } .ds-rail::before { content: ''; position: absolute; left: 9px; top: 8px; bottom: 24px; width: 12px; background: var(--line); } .ds-station { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; } .ds-station::before { content: ''; position: absolute; left: -72px; top: 0; width: 30px; height: 30px; border-radius: 50%; box-sizing: border-box; background: #ffffff; border: 7px solid #111111; } .ds-station--interchange::before { height: 64px; border-radius: 15px; } .ds-station__title { margin: 0; font-size: 1.75rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; } .ds-station__desc { margin: 0; font-size: 1rem; line-height: 1.6; color: #474747; } .ds-chip { padding: 4px 8px 2px; border-radius: 3px; background: #111111; color: #ffffff; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Type Chip",
+      "kind": "chip",
+      "refersTo": "type-chip",
+      "description": "Ink chip with uppercase label for role kind or project type.",
+      "html": "<span class=\"ds-type\">Full-time</span>",
+      "css": ".ds-type { display: inline-block; padding: 4px 8px 2px; border-radius: 3px; background: #111111; color: #ffffff; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Outlined stack tag on project and post stations.",
+      "html": "<span class=\"ds-tag\">Go</span> <span class=\"ds-tag\">Postgres</span>",
+      "css": ".ds-tag { display: inline-block; padding: 4px 8px 2px; border: 1.5px solid #111111; border-radius: 3px; color: #111111; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; font-size: 0.78rem; font-weight: 600; }"
+    },
+    {
+      "name": "Route Stop",
+      "kind": "custom",
+      "description": "Start-screen route station: paper dot with ink ring on the blue line; hover fills amber and underlines in blue.",
+      "html": "<div class=\"ds-route\"><button class=\"ds-stop\"><span class=\"ds-stop__dot\"></span><span class=\"ds-stop__name\">Work</span><span class=\"ds-stop__sub\">Roles</span></button><button class=\"ds-stop\"><span class=\"ds-stop__dot ds-stop__dot--terminus\"></span><span class=\"ds-stop__name\">Contact</span><span class=\"ds-stop__sub\">LinkedIn</span></button></div>",
+      "css": ".ds-route { position: relative; display: grid; grid-template-columns: 1fr 1fr; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; } .ds-route::before { content: ''; position: absolute; left: 0; right: 50%; top: 8px; height: 12px; background: #0d75f8; } .ds-stop { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 0; border: none; background: none; font: inherit; color: #111111; text-align: left; cursor: pointer; } .ds-stop__dot { width: 28px; height: 28px; margin-bottom: 10px; border-radius: 50%; box-sizing: border-box; background: #ffffff; border: 6px solid #111111; transition: background 0.2s cubic-bezier(0.16,1,0.3,1), transform 0.2s cubic-bezier(0.16,1,0.3,1); } .ds-stop__dot--terminus { width: 44px; border-radius: 14px; } .ds-stop__name { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; } .ds-stop__sub { font-size: 0.85rem; font-weight: 600; color: #474747; } .ds-stop:hover .ds-stop__dot, .ds-stop:focus-visible .ds-stop__dot { background: #ffc72c; transform: scale(1.15); } .ds-stop:hover .ds-stop__name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; text-decoration-color: #0d75f8; } .ds-stop:focus-visible { outline: 3px solid #0d75f8; outline-offset: 3px; }"
+    },
+    {
+      "name": "Code Board",
+      "kind": "card",
+      "refersTo": "code-board",
+      "description": "Code block as an ink departure board: amber mono label, copy button, Overpass Mono body.",
+      "html": "<figure class=\"ds-code\"><div class=\"ds-code__bar\"><span class=\"ds-code__label\">go</span><button class=\"ds-code__copy\">Copy</button></div><pre><code><span class=\"k\">func</span> main() { fmt.Println(<span class=\"s\">\"ready\"</span>) }</code></pre></figure>",
+      "css": ".ds-code { margin: 0; overflow: hidden; border-radius: 4px; background: #111111; color: #f2f2f2; } .ds-code__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px 8px 18px; border-bottom: 1px solid #333; } .ds-code__label { font-family: 'Overpass Mono', ui-monospace, Menlo, monospace; font-size: 0.8rem; color: #ffc72c; } .ds-code__copy { padding: 5px 10px 3px; border: 1.5px solid #f2f2f2; border-radius: 3px; background: transparent; color: #f2f2f2; font-family: Overpass, 'Helvetica Neue', Arial, sans-serif; font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: background 0.2s, color 0.2s; } .ds-code__copy:hover { background: #f2f2f2; color: #111111; } .ds-code pre { margin: 0; padding: 16px 20px 18px; overflow-x: auto; font-family: 'Overpass Mono', ui-monospace, Menlo, monospace; font-size: 0.85rem; line-height: 1.65; } .ds-code .k { color: #6fb0ff; } .ds-code .s { color: #ffc72c; }"
     }
   ],
   "narrative": {
-    "northStar": "The Boarding Pass",
-    "overview": "Every page reads like a flight ticket held up against a daylight sky: crisp uppercase labels, rounded pill chips, and solid white \"tickets\" (buttons and CTAs) set on top of a blue-to-lavender gradient. The sky is the constant backdrop, shared by the 3D flight, the intro, and every hash page, so leaving the flight for a page never feels like leaving the world.\n\nContent sits on frosted-glass cards that let the sky show through. Type is a two-voice pairing: an editorial serif for names and headlines, a quiet sans for everything you read or scan. White on blue does almost all of the work; color beyond the sky is rare and functional.",
+    "northStar": "The Transit Line Map",
+    "overview": "The flight path is a route line. The HTML layer of the site (start screen, the Work / About / Projects / Blog pages, the in-flight HUD and the arrival card) is drawn as a metro map: a white field, ink type, thick single-colour lines, white station dots ringed in ink, and solid black signage bands. Each page is one line with its own colour; every role, project and post is a station on that line, and the current role is an interchange.\n\nDensity is that of good wayfinding: heavy, tightly tracked Overpass headings, generous vertical spacing between stations (64px), and a clear left rail that the eye can ride down. Colour is categorical, not decorative: a line colour tells you which page you are on and nothing else. Everything is flat. There is no glass, no backdrop blur and no gradient on any HTML surface; depth comes from ink against paper.\n\nThe 3D canvas (sky, plane, clouds and in-world 3D text) sits outside this system; its in-world text still uses the DM Serif Display and Inter TTFs.",
     "keyCharacteristics": [
-      "One sky gradient everywhere (`#0d75f8` → `#5d93ec` → `#abaadd`), aligned with the 3D scene's start colors.",
-      "White is the ink: text, outlines, and solid \"ticket\" buttons are all cloud-white.",
-      "Frosted-glass cards with large, soft corners.",
-      "Pills for every small interactive or label element.",
-      "Hover inverts: white becomes sky blue, sky becomes white."
+      "White paper field, ink (#111111) type, one colour per line.",
+      "Thick rails (12px) with white, ink-ringed station dots (30px, 7px ring).",
+      "Black signage bands (64px) carry navigation and every primary action.",
+      "Square signage corners (4px); round forms only for roundels, dots, interchanges and line tabs.",
+      "Overpass at 600 to 800 everywhere; Overpass Mono only for code.",
+      "One load moment: an amber train runs the route line once, then parks."
     ],
     "rules": [
       {
-        "name": "The Sky Match Rule",
-        "body": "Intro and page gradients must stay identical to the 3D scene's starting sky (`#0d75f8` → `#abaadd`). Change one, change all three.",
+        "name": "The One Line Per Page Rule",
+        "body": "A page's colour comes only from its line, set by `data-line` on the page shell: `--line` (rails and large fills), `--line-fill` (optional deeper fill behind small letters, falling back to `--line`), `--on-line` (text on the fill) and `--line-text` (text-safe tone on paper). Work is blue, About amber, Projects red, Blog ink. Components read these variables; they never hardcode a line colour.",
         "section": "colors"
       },
       {
-        "name": "The White Ink Rule",
-        "body": "On the sky, text is white (full or reduced opacity). Colored text appears only on white surfaces.",
+        "name": "The Amber Never On Paper Rule",
+        "body": "Amber is a fill or text on ink, never text on paper. Where About's line needs text, `--line-text` falls back to ink.",
         "section": "colors"
       },
       {
-        "name": "The Ticket Label Rule",
-        "body": "Every section and card opens with a small uppercase tracked label above the serif title, like a boarding-pass field name above its value.",
+        "name": "The Underline Emphasis Rule",
+        "body": "Emphasis in headings is `<em>` set upright with a heavy underline in the line colour (0.14em to 0.16em thick, ink skip off). Italic is never used for emphasis.",
         "section": "typography"
       },
       {
-        "name": "The Navy Shadow Rule",
-        "body": "No neutral-black shadows. Depth is always tinted toward deep altitude navy.",
+        "name": "The Tabular Numbers Rule",
+        "body": "Periods, dates, stats and table cells set `font-variant-numeric: tabular-nums`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Map Rule",
+        "body": "No backdrop-filter, no blur, no glass, no gradients on HTML surfaces. Soft shadow is allowed only where paper floats over the 3D canvas.",
         "section": "elevation"
+      },
+      {
+        "name": "The Station Grammar Rule",
+        "body": "A listed item is a station: a 30px paper dot with a 7px ink ring (24px and 6px on mobile) on a 12px rail in the page's line colour. The current or featured item is an interchange pill. Smaller lists (blog contents) scale the same grammar down: a 4px ink rail with 16px dots.",
+        "section": "shapes"
       }
     ],
     "dos": [
-      "**Do** keep every page on the shared sky gradient (`#0d75f8` → `#5d93ec` → `#abaadd`).",
-      "**Do** open cards and sections with an uppercase tracked label (0.75rem, 600, 0.15rem) above a DM Serif title.",
-      "**Do** use pills (999px) for every button, chip, and badge, and 28px for containers.",
-      "**Do** tint shadows navy (`rgba(13, 50, 140, …)`).",
-      "**Do** invert on hover: white to sky blue and sky to white, at 0.25s ease."
+      "**Do** read line colour through `--line`, `--on-line` and `--line-text` from `data-line`; add a new page by adding a `[data-line]` block, never by hardcoding.",
+      "**Do** draw every list as stations on a 12px rail with 30px ink-ringed dots, and mark the current item as an interchange pill.",
+      "**Do** put navigation and primary actions on solid ink: the 64px signage band and the departure board.",
+      "**Do** set headings in Overpass 800 with negative tracking (-0.02em to -0.035em), and emphasise with an upright underline in the line colour.",
+      "**Do** keep rectangles at 4px (3px for chips) and route geometry at 45° and 90°.",
+      "**Do** animate hovers at 0.2s on `cubic-bezier(0.16, 1, 0.3, 1)` and keep the amber train as the single load moment; honour `prefers-reduced-motion`."
     ],
     "donts": [
-      "**Don't** set colored text directly on the sky; text on the gradient is white.",
-      "**Don't** use bold DM Serif; the serif stays at weight 400.",
-      "**Don't** use black or gray shadows, or solid colored borders.",
-      "**Don't** add new accent colors; green is reserved for the availability status.",
-      "**Don't** ship interactive elements without a visible focus state. The current CSS defines no `:focus-visible` styles, which is a known gap and not a pattern to copy."
+      "**Don't** use glass, backdrop blur or gradients on any HTML surface.",
+      "**Don't** set amber text on paper; amber text lives on ink.",
+      "**Don't** use italic for emphasis.",
+      "**Don't** add soft shadows to anything sitting on paper; the sky lift belongs to the arrival card over the canvas alone.",
+      "**Don't** round rectangles beyond 4px or draw route lines at angles other than 45° and 90°.",
+      "**Don't** use arrow glyphs or icon fonts; use the authored SVG arrows.",
+      "**Don't** put small white letters on Line Blue; use Blue Ink (`--line-fill`) behind them."
     ]
   }
 }

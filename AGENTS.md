@@ -39,7 +39,7 @@ docs/                        human-facing architecture / setup / customization
 - New hash page: add slug to `PAGES` in `Play.jsx`, map `LABELS`/`CONTENT` in `Page.jsx`, add Overlay buttons. Escape and `#slug` then work.
 - New in-flight stop: `textSections` + matching `<Image>` + file in `public/images/`. Optionally add a Projects card.
 - After moving `curvePoints`, retie text/images/clouds. If path length changes a lot, retune `ScrollControls` `pages` in `App.jsx`. Feel knobs live in Experience (`AIRPLANE_MAX_SPEED`, catch-up, friction, yaw, lookahead, `END_PROGRESS`).
-- Keep intro/page gradients in `screens.css` / `index.css` aligned with Experience sky start colors (`#0d75f8` → `#abaadd`).
+- Intro, pages and outro use the Transit Line Map system in DESIGN.md (white field, ink, one colour per page line via `data-line`). The flight follows the same system: white sky with a pale line-colour tint, blue `#0d75f8` route, ink Overpass 3D text, pale clouds, ink-framed billboards.
 - Native scrollbar is hidden on purpose; `.flight-progress` tracks smoothed plane progress (`--flight-progress`), not raw scroll.
 
 ## Do not

@@ -47,7 +47,7 @@ flowchart TD
 - **Scroll → plane:** the plane chases `scroll.offset` at a capped world speed (`AIRPLANE_MAX_SPEED`, `AIRPLANE_CATCHUP_GAIN`). It brakes near text sections and before tight bends. Reverse scroll zeros momentum.
 - **Camera:** follows `curve.getPointAt(u)` and looks ahead. Portrait vs landscape FOV is swapped in `useFrame`.
 - **End:** when plane progress `u >= END_PROGRESS` (0.995), `setEnd(true)`. The outro is tied to the plane, not raw scroll.
-- **Sky:** a paused GSAP timeline on gradient colors, seeked by flight progress. Intro CSS in `screens.css` matches the starting colors.
+- **Sky:** a paused GSAP timeline on gradient colors, seeked by flight progress. Sky stays white; only the bottom tint walks pale blue → amber → red → grey (the page line colours). The sky sphere and route line render with `toneMapped={false}` so white matches the HTML pages.
 - **Scene graph:** light → camera group (Background, camera rail, Float/Airplane) → TextSections → Images → extruded path → Clouds.
 
 Supporting pieces: [`Airplane.jsx`](../src/components/Airplane.jsx), [`Cloud.jsx`](../src/components/Cloud.jsx), [`Background.jsx`](../src/components/Background.jsx), [`TextSection.jsx`](../src/components/TextSection.jsx), [`Image.jsx`](../src/components/Image.jsx), fade shaders in [`src/utils/fadeMaterial.js`](../src/utils/fadeMaterial.js).
