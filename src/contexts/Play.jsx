@@ -8,8 +8,8 @@ import {
 
 const Context = createContext();
 
-// Dedicated full-screen pages, addressable via the URL hash (#work, #about, #projects, #docs)
-export const PAGES = ["work", "about", "projects", "docs"];
+// Dedicated full-screen pages, addressable via the URL hash (#work, #about, #projects, #blog, #docs)
+export const PAGES = ["work", "about", "projects", "blog", "docs"];
 
 const pageFromHash = () => {
   const hash = window.location.hash.replace("#", "");

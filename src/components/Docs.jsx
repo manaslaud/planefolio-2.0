@@ -4,6 +4,7 @@ const HASH_PAGES = [
   { hash: "#work", page: "work" },
   { hash: "#about", page: "about" },
   { hash: "#projects", page: "projects" },
+  { hash: "#blog", page: "blog" },
   { hash: "#docs", page: "docs" },
 ];
 

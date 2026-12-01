@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { GITHUB_URL, LINKEDIN_URL } from "../constants";
 import { PAGES, usePlay } from "../contexts/Play";
 import { About } from "./About";
+import { Blog } from "./Blog";
 import { Docs } from "./Docs";
 import { Projects } from "./Projects";
 import { Work } from "./Work";
@@ -10,9 +11,16 @@ const LABELS = {
   work: "Work",
   about: "About",
   projects: "Projects",
+  blog: "Blog",
   docs: "Docs",
 };
-const CONTENT = { work: Work, about: About, projects: Projects, docs: Docs };
+const CONTENT = {
+  work: Work,
+  about: About,
+  projects: Projects,
+  blog: Blog,
+  docs: Docs,
+};
 
 // Shared full-screen shell for the dedicated Work / About / Projects / Docs pages.
 export const Page = () => {

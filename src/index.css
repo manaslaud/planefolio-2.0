@@ -956,6 +956,60 @@ body {
 
 /* RESPONSIVE */
 
+/* Blog (#blog) — content from Sanity */
+.blog__status {
+  text-align: center;
+}
+
+.blog__back {
+  display: block;
+  margin: 0 auto 28px;
+}
+
+.blog__open {
+  border: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.blog__open:focus-visible,
+.blog__back:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.blog__body {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.blog__body h2,
+.blog__body h3 {
+  font-family: "DM Serif Display", serif;
+  font-weight: 400;
+  color: #fff;
+  margin: 1.6em 0 0.5em;
+}
+
+.blog__body a {
+  color: #fff;
+}
+
+.blog__body blockquote {
+  margin: 1.2em 0;
+  padding-left: 18px;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.blog__inline-image {
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  margin: 20px 0;
+}
+
 @media screen and (max-width: 768px) {
   .page__header {
     padding: 0 20px;

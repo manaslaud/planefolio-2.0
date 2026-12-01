@@ -71,6 +71,7 @@ export const Overlay = () => {
               <button onClick={() => setActivePage("projects")}>
                 Projects
               </button>
+              <button onClick={() => setActivePage("blog")}>Blog</button>
               <button onClick={() => setActivePage("docs")}>Docs</button>
               <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
                 Contact
@@ -101,6 +102,7 @@ export const Overlay = () => {
             <button onClick={() => goToPage("work")}>Work</button>
             <button onClick={() => goToPage("about")}>About</button>
             <button onClick={() => goToPage("projects")}>Projects</button>
+            <button onClick={() => goToPage("blog")}>Blog</button>
             <button onClick={() => goToPage("docs")}>Docs</button>
             <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
               Contact
